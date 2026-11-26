@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<!-- Informa ao navegador que estamos utilizando HTML5. -->
+
+<html lang="pt-br">
+<!-- Define o idioma da página como português brasileiro. -->
+
+<head>
+    <!-- Início das configurações da página. -->
+
+    <meta charset="UTF-8">
+    <!-- Permite utilizar acentos e caracteres especiais. -->
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Configuração de compatibilidade com navegadores da Microsoft. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Faz a página se adaptar a celulares, tablets e computadores. -->
+
+    <link rel="stylesheet" href="css/login.css">
+    <!-- Conecta o arquivo CSS responsável pela aparência da página. -->
+
+    <title>Express Validator</title>
+    <!-- Define o título que aparece na aba do navegador. -->
+
+</head>
+<!-- Finaliza as configurações da página. -->
+
+
+<body>
+<!-- Início do conteúdo que aparece na tela. -->
+
+
+<%
+    // Cria um objeto para guardar a situação de validação de cada campo.
+    // Inicialmente, todos os campos estão sem erro.
+
+    let erroValidacao = {
+        "nome": "",
+        "email": "",
+        "cpf": ""
+    };
+
+    // Cria outro objeto para armazenar as mensagens de erro.
+    // Inicialmente, todas as mensagens estão vazias.
+
+    let msgErro = {
+        "nome": "",
+        "email": "",
+        "cpf": ""
+    };
+
+    // Verifica se existem erros enviados pelo Express Validator.
+
+    if(erros) {
+
+        // Percorre todos os erros encontrados na validação.
+
+        erros.errors.forEach(function(erro) {
+
+            // Verifica se o erro encontrado pertence ao campo nome.
+
+            if (erro.path == "nome") {
+
+                // Adiciona a palavra erro ao campo nome.
+                // Essa classe pode ser utilizada pelo CSS para destacar o campo.
+
+                erroValidacao.nome = "erro",
+
+                // Guarda a mensagem de erro correspondente ao nome.
+
+                msgErro.nome = erro.msg
+            }
+
+            // Verifica se o erro encontrado pertence ao campo email.
+
+            if (erro.path == "email") {
+
+                // Marca o campo email como inválido.
+
+                erroValidacao.email = "erro",
+
+                // Guarda a mensagem de erro do email.
+
+                msgErro.email = erro.msg
+            }
+
+            // Verifica se o erro encontrado pertence ao campo CPF.
+
+            if (erro.path == "cpf") {
+
+                // Marca o campo CPF como inválido.
+
+                erroValidacao.cpf = "erro",
+
+                // Guarda a mensagem de erro do CPF.
+
+                msgErro.cpf = erro.msg
+            }
+
+        });
+
+    };
+%>
+<!-- Finaliza o código JavaScript executado pelo EJS. -->
+
+
+<div class="cadastro-page">
+<!-- Cria a área principal da página de cadastro. -->
+
+
+    <!-- LOGO -->
+    <!-- Área responsável por apresentar a logo da empresa. -->
+
+    <div class="cadastro-logo">
+    <!-- Agrupa os elementos que formam a logo. -->
+
+        <div class="logo-icon">
+        <!-- Área destinada ao ícone da logo. -->
+
+            <i class="fa-solid fa-house"></i>
+            <!-- Exibe um ícone de casa utilizando Font Awesome. -->
+
+        </div>
+
+        <div class="logo-text">
+        <!-- Agrupa o nome e o slogan da empresa. -->
+
+            <strong>MMA</strong>
+            <!-- Exibe o nome MMA em destaque. -->
+
+            <span>MEU SERVIÇO MINHA ARTE</span>
+            <!-- Exibe o nome completo da empresa. -->
+
+        </div>
+        <!-- Finaliza a área de texto da logo. -->
+
+    </div>
+    <!-- Finaliza a área da logo. -->
+
+
+    <form method="post" action="/cadastro">
+    <!-- Cria o formulário.
+         method="post" envia os dados ao servidor.
+         action="/cadastro" indica a rota que receberá os dados. -->
+
+
+        <label for="nome">Nome:</label>
+        <!-- Cria o texto de identificação do campo nome.
+             O atributo for conecta o texto ao campo com id nome. -->
+
+        <input type="text" name="nome" id="nome"
+            value="<%= valores.nome %>"
+            class="<%= erroValidacao.nome %>">
+        <!-- Cria o campo para digitar o nome.
+             name identifica o dado enviado ao servidor.
+             id identifica o campo na página.
+             value recupera o valor digitado anteriormente.
+             class recebe a classe erro quando existe uma falha na validação. -->
+
+        <span><%= msgErro.nome %></span>
+        <!-- Exibe a mensagem de erro relacionada ao nome. -->
+
+        <br>
+        <!-- Quebra a linha. -->
+
+
+        <label for="email">E-mail</label>
+        <!-- Cria o texto de identificação do campo email. -->
+
+        <input type="text" name="email" id="email"
+            value="<%= valores.email %>"
+            class="<%= erroValidacao.email %>">
+        <!-- Cria o campo de email.
+             Recupera o valor digitado e aplica a classe de erro se necessário. -->
+
+        <span><%= msgErro.email %></span>
+        <!-- Exibe a mensagem de erro relacionada ao email. -->
+
+        <br>
+        <!-- Quebra a linha. -->
+
+
+        <label for="cpf">CPF</label>
+        <!-- Cria o texto de identificação do campo CPF. -->
+
+        <input type="text" name="cpf" id="cpf"
+            value="<%= valores.cpf %>"
+            class="<%= erroValidacao.cpf %>">
+        <!-- Cria o campo de CPF.
+             Recupera o valor digitado e aplica a classe de erro se necessário. -->
+
+        <span><%= msgErro.cpf %></span>
+        <!-- Exibe a mensagem de erro relacionada ao CPF. -->
+
+        <br>
+        <!-- Quebra a linha. -->
+
+
+        <input type="submit" value="Enviar">
+        <!-- Cria o botão que envia os dados preenchidos no formulário. -->
+
+
+    </form>
+    <!-- Finaliza o formulário. -->
+
+
+<% if(retorno) { %>
+<!-- Verifica se a variável retorno possui algum conteúdo. -->
+
+
+    <h3>Temos dados de retorno</h3>
+    <!-- Exibe um título informando que existem dados de retorno. -->
+
+    <span>Nome: <%= retorno.nome %></span>
+    <!-- Exibe o nome recebido pelo servidor. -->
+
+    <br>
+    <!-- Quebra a linha. -->
+
+    <span>e-mail: <%= retorno.email %></span>
+    <!-- Exibe o email recebido pelo servidor. -->
+
+    <br>
+    <!-- Quebra a linha. -->
+
+    <span>cpf: <%= retorno.cpf %></span>
+    <!-- Exibe o CPF recebido pelo servidor. -->
+
+    <br>
+    <!-- Quebra a linha. -->
+
+
+<% } else { %>
+<!-- Caso a variável retorno esteja vazia, executa o bloco abaixo. -->
+
+    <h3>Não temos dados de retorno</h3>
+    <!-- Informa que não existem dados de retorno. -->
+
+<% } %>
+<!-- Finaliza a condição. -->
+
+
+</div>
+<!-- Finaliza a área principal de cadastro. -->
+
+
+</body>
+<!-- Finaliza o conteúdo da página. -->
+
+
+</html>
+<!-- Finaliza o documento HTML. -->

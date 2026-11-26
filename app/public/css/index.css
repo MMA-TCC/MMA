@@ -1,0 +1,868 @@
+
+/* ================= RESET ================= */
+
+/* Remove as margens e os espaçamentos padrões de todos os elementos */
+* {
+    margin: 0; /* Remove a margem externa */
+    padding: 0; /* Remove o espaçamento interno */
+    box-sizing: border-box; /* Inclui bordas e espaçamentos no tamanho do elemento */
+}
+
+/* ================= VARIÁVEIS ================= */
+
+/* Armazena as cores utilizadas no site */
+:root {
+    --azul: #061a2d;       /* Azul escuro */
+    --azul-claro: #102c45; /* Azul mais claro */
+    --amarelo: #ffc400;    /* Amarelo */
+    --branco: #ffffff;     /* Branco */
+    --cinza: #f4f4f4;      /* Cinza claro */
+    --texto: #111827;      /* Cor dos textos */
+}
+
+/* ================= BODY ================= */
+
+/* Configura o corpo inteiro da página */
+body {
+    font-family: Arial, Helvetica, sans-serif; /* Define a fonte */
+    background: var(--cinza); /* Define o fundo cinza */
+    color: var(--texto); /* Define a cor padrão dos textos */
+}
+
+
+/* ================= HEADER ================= */
+
+/* Configura o cabeçalho do site */
+.header {
+    height: 110px; /* Define a altura do cabeçalho */
+    background: #061a2d; /* Define o fundo azul escuro */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza os elementos verticalmente */
+    justify-content: space-between; /* Distribui os elementos pelo espaço disponível */
+
+    padding: 0 5%; /* Adiciona espaçamento nas laterais */
+
+    position: relative; /* Permite posicionar elementos em relação ao cabeçalho */
+    z-index: 10; /* Mantém o cabeçalho acima de outros elementos */
+}
+
+
+/* LOGO */
+
+/* Organiza o ícone e o texto da logo */
+.logo {
+    display: flex; /* Coloca os elementos lado a lado */
+    align-items: center; /* Alinha os elementos verticalmente */
+    gap: 8px; /* Define o espaço entre o ícone e o texto */
+
+    color: white; /* Define a cor branca */
+}
+
+/* Configura o ícone da logo */
+.logo-icon {
+    font-size: 58px; /* Define o tamanho do ícone */
+    color: white; /* Define a cor branca */
+    transform: translateY(-5px); /* Move o ícone 5 pixels para cima */
+}
+
+/* Organiza os textos da logo em coluna */
+.logo-text {
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Coloca os textos um abaixo do outro */
+}
+
+/* Configura o texto principal da logo */
+.logo-text strong {
+    font-size: 48px; /* Define o tamanho da letra */
+    line-height: 40px; /* Define a altura da linha */
+    letter-spacing: -3px; /* Aproxima as letras */
+}
+
+/* Configura a primeira letra do texto principal */
+.logo-text strong::first-letter {
+    color: white; /* Define a cor branca para a primeira letra */
+}
+
+/* Configura o texto menor da logo */
+.logo-text span {
+    font-size: 10px; /* Define o tamanho da letra */
+    letter-spacing: .5px; /* Aumenta o espaço entre as letras */
+}
+
+
+/* MENU */
+
+/* Organiza os links do menu */
+.menu {
+    display: flex; /* Coloca os links lado a lado */
+    align-items: center; /* Alinha os links verticalmente */
+    gap: 38px; /* Define o espaço entre os links */
+}
+
+/* Configura os links do menu */
+.menu a {
+    color: white; /* Define a cor branca */
+    text-decoration: none; /* Remove o sublinhado */
+
+    font-size: 16px; /* Define o tamanho da letra */
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    padding: 37px 0; /* Adiciona espaçamento acima e abaixo */
+
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Altera a cor do link quando o mouse passa por cima */
+.menu a:hover {
+    color: var(--amarelo); /* Muda a cor para amarelo */
+}
+
+/* Destaca o link da página atual */
+.menu a.active {
+    color: white; /* Mantém o texto branco */
+    border-bottom: 3px solid var(--amarelo); /* Adiciona uma linha amarela abaixo */
+}
+
+
+/* BOTÕES DO HEADER */
+
+/* Organiza os botões do cabeçalho */
+.header-buttons {
+    display: flex; /* Coloca os botões lado a lado */
+    gap: 15px; /* Define o espaço entre os botões */
+}
+
+/* Configura os dois botões do cabeçalho */
+.btn-login,
+.btn-register {
+    height: 51px; /* Define a altura */
+    padding: 0 27px; /* Adiciona espaçamento nas laterais */
+
+    border-radius: 9px; /* Arredonda os cantos */
+
+    font-size: 16px; /* Define o tamanho da letra */
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Configura o botão de login */
+.btn-login {
+    background: transparent; /* Deixa o fundo transparente */
+    color: white; /* Define o texto branco */
+
+    border: 1px solid white; /* Adiciona uma borda branca */
+}
+
+/* Efeito do botão de login ao passar o mouse */
+.btn-login:hover {
+    background: white; /* Muda o fundo para branco */
+    color: var(--azul); /* Muda o texto para azul */
+}
+
+/* Configura o botão de cadastro */
+.btn-register {
+    background: var(--amarelo); /* Define o fundo amarelo */
+    color: #111; /* Define o texto escuro */
+
+    border: none; /* Remove a borda */
+}
+
+/* Efeito do botão de cadastro ao passar o mouse */
+.btn-register:hover {
+    background: #eab400; /* Escurece o amarelo */
+}
+
+
+/* ================= HERO ================= */
+
+/* Configura a área principal de apresentação do site */
+.hero {
+    min-height: 495px; /* Define a altura mínima da área */
+
+    position: relative; /* Permite posicionar elementos dentro dessa área */
+
+    /* Adiciona a imagem de fundo */
+    background-image:
+        url("img/casa.jpg");
+
+    background-size: cover; /* Faz a imagem cobrir toda a área */
+    background-position: center; /* Centraliza a imagem */
+
+    overflow: visible; /* Permite que elementos ultrapassem os limites da área */
+}
+
+
+/* CAMADA ESCURA */
+
+/* Cria uma camada escura sobre a imagem de fundo */
+.hero-overlay {
+    position: absolute; /* Posiciona a camada dentro do elemento pai */
+
+    inset: 0; /* Faz a camada ocupar todos os lados da área */
+
+    /* Cria um degradê escuro sobre a imagem */
+    background:
+        linear-gradient(
+            90deg, /* Define a direção horizontal do degradê */
+            rgba(3, 22, 40, .98) 0%, /* Cor escura no início */
+            rgba(3, 22, 40, .88) 45%, /* Cor escura com transparência no meio */
+            rgba(3, 22, 40, .55) 100% /* Cor mais transparente no final */
+        );
+}
+
+
+/* CONTEÚDO */
+
+/* Organiza o conteúdo que aparece sobre a imagem */
+.hero-content {
+    position: relative; /* Permite posicionar o conteúdo corretamente */
+    z-index: 2; /* Mantém o conteúdo acima da camada escura */
+
+    max-width: 1270px; /* Define a largura máxima */
+
+    margin: auto; /* Centraliza o conteúdo horizontalmente */
+
+    display: flex; /* Coloca texto e pesquisa lado a lado */
+    justify-content: space-between; /* Separa os dois conteúdos */
+
+    padding-top: 62px; /* Adiciona espaço acima do conteúdo */
+}
+
+
+/* TEXTO */
+
+/* Define o espaço ocupado pelo texto principal */
+.hero-text {
+    width: 52%; /* Ocupa 52% da largura disponível */
+}
+
+/* Configura o título principal */
+.hero-text h1 {
+    color: white; /* Define a cor branca */
+
+    font-size: 44px; /* Define o tamanho do título */
+    line-height: 1.2; /* Define a altura das linhas */
+
+    margin-bottom: 20px; /* Adiciona espaço abaixo do título */
+}
+
+/* Destaca uma parte do título */
+.hero-text h1 span {
+    color: var(--amarelo); /* Define a cor amarela */
+}
+
+/* Configura o parágrafo de apresentação */
+.hero-text p {
+    color: white; /* Define a cor branca */
+
+    font-size: 19px; /* Define o tamanho da letra */
+    line-height: 1.5; /* Define o espaçamento entre as linhas */
+
+    max-width: 580px; /* Limita a largura do parágrafo */
+
+    margin-bottom: 30px; /* Adiciona espaço abaixo do parágrafo */
+}
+
+
+/* BOTÕES HERO */
+
+/* Organiza os botões da área principal */
+.hero-buttons {
+    display: flex; /* Coloca os botões lado a lado */
+    gap: 17px; /* Define o espaço entre eles */
+}
+
+/* Configura os dois botões principais */
+.btn-primary,
+.btn-secondary {
+    height: 58px; /* Define a altura */
+
+    padding: 0 25px; /* Adiciona espaçamento nas laterais */
+
+    border-radius: 9px; /* Arredonda os cantos */
+
+    font-size: 16px; /* Define o tamanho da letra */
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    gap: 12px; /* Define o espaço entre o texto e o ícone */
+
+    transition: .3s; /* Suaviza os efeitos */
+}
+
+/* Configura o botão principal */
+.btn-primary {
+    background: var(--amarelo); /* Define o fundo amarelo */
+    color: #111; /* Define o texto escuro */
+
+    border: none; /* Remove a borda */
+}
+
+/* Efeito do botão principal ao passar o mouse */
+.btn-primary:hover {
+    background: #eab400; /* Escurece o fundo */
+    transform: translateY(-2px); /* Move o botão um pouco para cima */
+}
+
+/* Configura o botão secundário */
+.btn-secondary {
+    background: transparent; /* Deixa o fundo transparente */
+    color: white; /* Define o texto branco */
+
+    border: 1px solid white; /* Adiciona uma borda branca */
+}
+
+/* Efeito do botão secundário ao passar o mouse */
+.btn-secondary:hover {
+    background: white; /* Muda o fundo para branco */
+    color: var(--azul); /* Muda o texto para azul */
+}
+
+
+/* ================= SEARCH BOX ================= */
+
+/* Configura a caixa de pesquisa */
+.search-box {
+    width: 590px; /* Define a largura da caixa */
+
+    padding: 28px 32px; /* Adiciona espaçamento interno */
+
+    background: rgba(4, 28, 48, .88); /* Define o fundo azul com transparência */
+
+    border-radius: 15px; /* Arredonda os cantos */
+
+    backdrop-filter: blur(5px); /* Aplica um efeito de desfoque no fundo */
+}
+
+/* Configura o título da caixa de pesquisa */
+.search-box h2 {
+    color: white; /* Define a cor branca */
+
+    font-size: 25px; /* Define o tamanho do título */
+
+    margin-bottom: 19px; /* Adiciona espaço abaixo */
+}
+
+
+/* INPUT */
+
+/* Configura a área que contém o campo de pesquisa e o botão */
+.search-input {
+    height: 61px; /* Define a altura */
+
+    background: white; /* Define o fundo branco */
+
+    border-radius: 9px; /* Arredonda os cantos */
+
+    display: flex; /* Coloca o campo e o botão lado a lado */
+
+    overflow: hidden; /* Esconde o conteúdo que ultrapassar os limites */
+}
+
+/* Configura o campo de digitação da pesquisa */
+.search-input input {
+    flex: 1; /* Ocupa todo o espaço disponível */
+
+    border: none; /* Remove a borda */
+    outline: none; /* Remove o contorno ao clicar */
+
+    padding: 0 20px; /* Adiciona espaçamento nas laterais */
+
+    font-size: 16px; /* Define o tamanho da letra */
+}
+
+/* Configura o botão de pesquisa */
+.search-input button {
+    width: 63px; /* Define a largura do botão */
+
+    border: none; /* Remove a borda */
+
+    background: var(--amarelo); /* Define o fundo amarelo */
+
+    font-size: 23px; /* Define o tamanho do ícone */
+
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+}
+
+
+/* CATEGORIAS */
+
+/* Organiza as categorias de serviços em uma grade */
+.categories {
+    display: grid; /* Ativa o sistema de grade */
+
+    grid-template-columns:
+        repeat(5, 1fr); /* Cria cinco colunas de tamanhos iguais */
+
+    margin-top: 29px; /* Adiciona espaço acima */
+}
+
+/* Configura cada categoria */
+.category {
+    display: flex; /* Ativa o Flexbox */
+
+    flex-direction: column; /* Organiza ícone e texto em coluna */
+
+    align-items: center; /* Centraliza os elementos */
+
+    text-align: center; /* Centraliza os textos */
+
+    color: white; /* Define a cor branca */
+
+    gap: 12px; /* Define o espaço entre ícone e texto */
+}
+
+/* Configura os ícones das categorias */
+.category i {
+    font-size: 32px; /* Define o tamanho do ícone */
+
+    color: var(--amarelo); /* Define a cor amarela */
+}
+
+/* Configura os nomes das categorias */
+.category span {
+    font-size: 15px; /* Define o tamanho da letra */
+
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    line-height: 1.4; /* Define a altura das linhas */
+}
+
+
+/* ================= ESTATÍSTICAS ================= */
+
+/* Configura a área que apresenta os números e informações do site */
+.statistics {
+    position: relative; /* Permite controlar a posição da área */
+
+    z-index: 5; /* Mantém a área acima de outros elementos */
+
+    max-width: 1275px; /* Define a largura máxima */
+
+    margin: -1px auto 0; /* Centraliza e ajusta a margem superior */
+
+    background: white; /* Define o fundo branco */
+
+    border-radius: 22px; /* Arredonda os cantos */
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12); /* Adiciona uma sombra */
+
+    min-height: 128px; /* Define a altura mínima */
+
+    display: grid; /* Ativa o sistema de grade */
+
+    grid-template-columns:
+        repeat(4, 1fr); /* Cria quatro colunas iguais */
+
+    align-items: center; /* Centraliza os elementos verticalmente */
+
+    padding: 15px 25px; /* Adiciona espaçamento interno */
+}
+
+/* Configura cada informação estatística */
+.stat {
+    display: flex; /* Coloca o ícone e o texto lado a lado */
+
+    align-items: center; /* Alinha os elementos verticalmente */
+
+    justify-content: center; /* Centraliza o conteúdo */
+
+    gap: 20px; /* Define o espaço entre o ícone e o texto */
+
+    min-height: 75px; /* Define a altura mínima */
+
+    border-right: 1px solid #e5e5e5; /* Adiciona uma linha divisória à direita */
+}
+
+/* Remove a linha divisória do último item */
+.stat:last-child {
+    border-right: none; /* Remove a borda direita */
+}
+
+/* Configura o círculo dos ícones das estatísticas */
+.stat-icon {
+    width: 76px; /* Define a largura */
+    height: 76px; /* Define a altura */
+
+    border-radius: 50%; /* Transforma o elemento em um círculo */
+
+    background: var(--azul); /* Define o fundo azul */
+
+    display: flex; /* Ativa o Flexbox */
+
+    align-items: center; /* Centraliza o ícone verticalmente */
+    justify-content: center; /* Centraliza o ícone horizontalmente */
+
+    color: var(--amarelo); /* Define a cor amarela */
+
+    font-size: 31px; /* Define o tamanho do ícone */
+}
+
+/* Configura os números das estatísticas */
+.stat strong {
+    display: block; /* Faz o número ocupar uma linha própria */
+
+    font-size: 27px; /* Define o tamanho do número */
+
+    margin-bottom: 6px; /* Adiciona espaço abaixo */
+}
+
+/* Configura os textos das estatísticas */
+.stat p {
+    font-size: 16px; /* Define o tamanho da letra */
+
+    line-height: 1.4; /* Define a altura das linhas */
+}
+
+
+/* ================= COMO FUNCIONA ================= */
+
+/* Configura a área que explica como o serviço funciona */
+.how-it-works {
+    max-width: 1275px; /* Define a largura máxima */
+
+    margin: 30px auto; /* Centraliza e adiciona margem acima e abaixo */
+
+    padding-bottom: 25px; /* Adiciona espaço na parte inferior */
+}
+
+/* Configura o título da seção */
+.how-it-works > h2 {
+    text-align: center; /* Centraliza o título */
+
+    color: var(--azul); /* Define a cor azul */
+
+    font-size: 23px; /* Define o tamanho do título */
+
+    margin-bottom: 20px; /* Adiciona espaço abaixo */
+}
+
+
+/* CARDS */
+
+/* Organiza os cards das etapas em uma grade */
+.steps {
+    display: grid; /* Ativa o sistema de grade */
+
+    grid-template-columns:
+        repeat(4, 1fr); /* Cria quatro colunas iguais */
+
+    gap: 20px; /* Define o espaço entre os cards */
+}
+
+/* Configura cada card de etapa */
+.step {
+    background: white; /* Define o fundo branco */
+
+    min-height: 145px; /* Define a altura mínima */
+
+    border-radius: 15px; /* Arredonda os cantos */
+
+    padding: 27px 17px; /* Adiciona espaçamento interno */
+
+    display: flex; /* Coloca o ícone e o texto lado a lado */
+
+    align-items: flex-start; /* Alinha os elementos pelo início */
+
+    gap: 15px; /* Define o espaço entre o ícone e o texto */
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, .07); /* Adiciona uma sombra leve */
+}
+
+/* Configura o ícone de cada etapa */
+.step-icon {
+    flex-shrink: 0; /* Impede que o ícone diminua de tamanho */
+
+    width: 63px; /* Define a largura */
+    height: 63px; /* Define a altura */
+
+    border-radius: 50%; /* Transforma o elemento em um círculo */
+
+    background: var(--azul); /* Define o fundo azul */
+
+    color: var(--amarelo); /* Define a cor amarela */
+
+    display: flex; /* Ativa o Flexbox */
+
+    align-items: center; /* Centraliza o ícone verticalmente */
+    justify-content: center; /* Centraliza o ícone horizontalmente */
+
+    font-size: 27px; /* Define o tamanho do ícone */
+}
+
+/* Configura o título de cada etapa */
+.step h3 {
+    font-size: 15px; /* Define o tamanho da letra */
+
+    margin: 2px 0 8px; /* Adiciona margem acima e abaixo */
+}
+
+/* Configura a descrição de cada etapa */
+.step p {
+    font-size: 14px; /* Define o tamanho da letra */
+
+    line-height: 1.5; /* Define o espaçamento entre as linhas */
+}
+
+
+/* ================= BANNER FINAL ================= */
+
+/* Configura o banner que aparece no final da página */
+.bottom-banner {
+    max-width: 1240px; /* Define a largura máxima */
+
+    margin: 0 auto 28px; /* Centraliza e adiciona margem abaixo */
+
+    min-height: 78px; /* Define a altura mínima */
+
+    padding: 0 70px; /* Adiciona espaçamento nas laterais */
+
+    background: var(--azul); /* Define o fundo azul */
+
+    border-radius: 12px; /* Arredonda os cantos */
+
+    color: white; /* Define a cor branca dos textos */
+
+    display: flex; /* Coloca os elementos lado a lado */
+
+    align-items: center; /* Centraliza os elementos verticalmente */
+
+    gap: 30px; /* Define o espaço entre os elementos */
+}
+
+/* Configura o ícone do banner */
+.banner-icon {
+    color: var(--amarelo); /* Define a cor amarela */
+
+    font-size: 36px; /* Define o tamanho do ícone */
+}
+
+/* Configura o título do banner */
+.bottom-banner h2 {
+    flex: 1; /* Faz o título ocupar o espaço disponível */
+
+    font-size: 20px; /* Define o tamanho da letra */
+}
+
+/* Configura o botão do banner */
+.bottom-banner button {
+    height: 52px; /* Define a altura */
+
+    min-width: 195px; /* Define a largura mínima */
+
+    border: none; /* Remove a borda */
+
+    border-radius: 9px; /* Arredonda os cantos */
+
+    background: var(--amarelo); /* Define o fundo amarelo */
+
+    font-size: 15px; /* Define o tamanho da letra */
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+
+    gap: 15px; /* Define o espaço entre o texto e o ícone */
+}
+
+/* Efeito do botão do banner ao passar o mouse */
+.bottom-banner button:hover {
+    background: #eab400; /* Escurece o fundo amarelo */
+}
+
+
+/* ================= RESPONSIVIDADE ================= */
+
+/* Aplica mudanças quando a tela possui até 1100 pixels */
+@media (max-width: 1100px) {
+
+    .menu {
+        gap: 18px; /* Diminui o espaço entre os links */
+    }
+
+    .menu a {
+        font-size: 14px; /* Diminui o tamanho dos links */
+    }
+
+    .hero-content {
+        padding: 50px 30px; /* Ajusta o espaçamento do conteúdo principal */
+    }
+
+    .hero-text h1 {
+        font-size: 36px; /* Diminui o título principal */
+    }
+
+    .search-box {
+        width: 500px; /* Diminui a largura da caixa de pesquisa */
+    }
+
+    .statistics,
+    .how-it-works {
+        margin-left: 25px; /* Adiciona margem à esquerda */
+        margin-right: 25px; /* Adiciona margem à direita */
+    }
+}
+
+
+/* Aplica mudanças quando a tela possui até 850 pixels */
+@media (max-width: 850px) {
+
+    .header {
+        height: auto; /* Permite que o cabeçalho ajuste sua altura */
+
+        padding: 20px; /* Adiciona espaçamento interno */
+
+        flex-wrap: wrap; /* Permite que os elementos passem para outra linha */
+
+        gap: 20px; /* Define o espaço entre os elementos */
+    }
+
+    .menu {
+        order: 3; /* Coloca o menu depois dos outros elementos */
+
+        width: 100%; /* Faz o menu ocupar toda a largura */
+
+        justify-content: center; /* Centraliza os links */
+
+        overflow-x: auto; /* Permite rolagem horizontal se necessário */
+    }
+
+    .menu a {
+        padding: 10px; /* Diminui o espaçamento dos links */
+    }
+
+    .hero-content {
+        flex-direction: column; /* Coloca o texto e a pesquisa um abaixo do outro */
+
+        gap: 40px; /* Define o espaço entre eles */
+    }
+
+    .hero-text {
+        width: 100%; /* Faz o texto ocupar toda a largura */
+    }
+
+    .search-box {
+        width: 100%; /* Faz a caixa de pesquisa ocupar toda a largura */
+    }
+
+    .statistics {
+        grid-template-columns:
+            repeat(2, 1fr); /* Organiza as estatísticas em duas colunas */
+    }
+
+    .stat:nth-child(2) {
+        border-right: none; /* Remove a borda do segundo item */
+    }
+
+    .steps {
+        grid-template-columns:
+            repeat(2, 1fr); /* Organiza os cards em duas colunas */
+    }
+
+    .bottom-banner {
+        margin-left: 25px; /* Adiciona margem à esquerda */
+        margin-right: 25px; /* Adiciona margem à direita */
+
+        padding: 20px 30px; /* Ajusta o espaçamento interno */
+    }
+}
+
+
+/* Aplica mudanças quando a tela possui até 600 pixels */
+@media (max-width: 600px) {
+
+    .header {
+        justify-content: center; /* Centraliza os elementos do cabeçalho */
+    }
+
+    .logo {
+        width: 100%; /* Faz a logo ocupar toda a largura */
+
+        justify-content: center; /* Centraliza a logo */
+    }
+
+    .header-buttons {
+        width: 100%; /* Faz os botões ocuparem toda a largura */
+
+        justify-content: center; /* Centraliza os botões */
+    }
+
+    .menu {
+        display: none; /* Esconde o menu em telas pequenas */
+    }
+
+    .hero-content {
+        padding: 40px 20px; /* Diminui o espaçamento do conteúdo principal */
+    }
+
+    .hero-text h1 {
+        font-size: 32px; /* Diminui o tamanho do título */
+    }
+
+    .hero-text p {
+        font-size: 16px; /* Diminui o tamanho do parágrafo */
+    }
+
+    .hero-buttons {
+        flex-direction: column; /* Coloca os botões um abaixo do outro */
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        justify-content: center; /* Centraliza o conteúdo dos botões */
+    }
+
+    .categories {
+        grid-template-columns:
+            repeat(2, 1fr); /* Organiza as categorias em duas colunas */
+
+        gap: 25px; /* Adiciona espaço entre as categorias */
+    }
+
+    .statistics {
+        grid-template-columns: 1fr; /* Coloca as estatísticas em uma única coluna */
+
+        margin: 0 15px; /* Adiciona margem nas laterais */
+    }
+
+    .stat {
+        border-right: none; /* Remove a borda direita */
+
+        border-bottom: 1px solid #e5e5e5; /* Adiciona uma linha abaixo */
+
+        padding: 15px; /* Adiciona espaçamento interno */
+    }
+
+    .stat:last-child {
+        border-bottom: none; /* Remove a linha do último item */
+    }
+
+    .steps {
+        grid-template-columns: 1fr; /* Coloca os cards em uma única coluna */
+
+        margin: 0 15px; /* Adiciona margem nas laterais */
+    }
+
+    .bottom-banner {
+        flex-direction: column; /* Organiza os elementos em coluna */
+
+        text-align: center; /* Centraliza os textos */
+
+        padding: 25px; /* Adiciona espaçamento interno */
+    }
+
+    .bottom-banner button {
+        width: 100%; /* Faz o botão ocupar toda a largura */
+    }
+}

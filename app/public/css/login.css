@@ -1,0 +1,443 @@
+
+/* ================= RESET ================= */
+
+/* Remove as margens e os espaçamentos padrões de todos os elementos */
+* {
+    margin: 0; /* Remove a margem externa */
+    padding: 0; /* Remove o espaçamento interno */
+    box-sizing: border-box; /* Inclui padding e borda no tamanho do elemento */
+}
+
+
+/* ================= VARIÁVEIS ================= */
+
+/* Cria variáveis para armazenar as cores utilizadas no site */
+:root {
+    --azul: #061a2d;       /* Azul escuro */
+    --azul-claro: #102c45; /* Azul mais claro */
+    --amarelo: #ffc400;    /* Amarelo */
+    --branco: #ffffff;     /* Branco */
+    --cinza: #f4f4f4;      /* Cinza claro */
+    --texto: #111827;      /* Cor principal dos textos */
+}
+
+
+/* ================= BODY ================= */
+
+/* Configurações gerais do corpo da página */
+body {
+    font-family: Arial, Helvetica, sans-serif; /* Define a fonte dos textos */
+    background: var(--cinza); /* Define o fundo cinza */
+    color: var(--texto); /* Define a cor padrão dos textos */
+}
+
+
+/* ================= PÁGINA ================= */
+
+/* Configura a área principal da página de login */
+.login-page {
+    min-height: 100vh; /* Faz a página ocupar pelo menos toda a altura da tela */
+
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Organiza os elementos em coluna */
+    align-items: center; /* Centraliza os elementos horizontalmente */
+    justify-content: center; /* Centraliza os elementos verticalmente */
+
+    padding: 30px 20px; /* Adiciona espaçamento interno */
+
+    /* Cria um fundo com degradê entre dois tons de azul */
+    background:
+        linear-gradient(
+            135deg, /* Define a direção do degradê */
+            #061a2d 0%, /* Cor inicial do degradê */
+            #102c45 100% /* Cor final do degradê */
+        );
+}
+
+
+/* ================= LOGO ================= */
+
+/* Organiza os elementos da logo na página de login */
+.login-logo {
+    display: flex; /* Coloca os elementos lado a lado */
+    align-items: center; /* Alinha os elementos verticalmente */
+
+    gap: 8px; /* Define o espaço entre o ícone e o texto */
+
+    color: white; /* Define a cor branca */
+
+    margin-bottom: 25px; /* Adiciona espaço abaixo da logo */
+}
+
+/* Configura o tamanho do ícone da logo */
+.logo-icon {
+    font-size: 48px; /* Define o tamanho do ícone */
+}
+
+/* Organiza os textos da logo em coluna */
+.logo-text {
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Coloca os textos um abaixo do outro */
+}
+
+/* Configura o texto principal da logo */
+.logo-text strong {
+    font-size: 42px; /* Define o tamanho da letra */
+    line-height: 36px; /* Define a altura da linha */
+    letter-spacing: -3px; /* Aproxima as letras */
+}
+
+/* Configura o texto menor da logo */
+.logo-text span {
+    font-size: 9px; /* Define o tamanho da letra */
+    letter-spacing: .5px; /* Aumenta o espaço entre as letras */
+}
+
+
+/* ================= CAIXA ================= */
+
+/* Configura a caixa branca onde fica o formulário de login */
+.login-box {
+    width: 100%; /* Permite ocupar toda a largura disponível */
+    max-width: 450px; /* Limita a largura máxima da caixa */
+
+    background: white; /* Define o fundo branco */
+
+    border-radius: 18px; /* Arredonda os cantos */
+
+    padding: 38px 42px; /* Adiciona espaçamento interno */
+
+    /* Adiciona uma sombra ao redor da caixa */
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, .25);
+}
+
+
+/* ================= CABEÇALHO ================= */
+
+/* Configura a parte superior do formulário de login */
+.login-header {
+    text-align: center; /* Centraliza os textos */
+
+    margin-bottom: 30px; /* Adiciona espaço abaixo do cabeçalho */
+}
+
+/* Configura o círculo que contém o ícone de usuário */
+.user-icon {
+    width: 65px; /* Define a largura */
+    height: 65px; /* Define a altura */
+
+    margin: 0 auto 15px; /* Centraliza e adiciona espaço abaixo */
+
+    border-radius: 50%; /* Transforma o elemento em um círculo */
+
+    background: var(--azul); /* Define o fundo azul */
+
+    color: var(--amarelo); /* Define a cor amarela do ícone */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o ícone verticalmente */
+    justify-content: center; /* Centraliza o ícone horizontalmente */
+
+    font-size: 28px; /* Define o tamanho do ícone */
+}
+
+/* Configura o título da área de login */
+.login-header h1 {
+    font-size: 25px; /* Define o tamanho do título */
+
+    color: var(--azul); /* Define a cor azul */
+
+    margin-bottom: 8px; /* Adiciona espaço abaixo do título */
+}
+
+/* Configura o parágrafo do cabeçalho */
+.login-header p {
+    font-size: 14px; /* Define o tamanho da letra */
+
+    color: #666; /* Define a cor cinza */
+}
+
+
+/* ================= INPUTS ================= */
+
+/* Define o espaçamento entre os campos do formulário */
+.input-group {
+    margin-bottom: 20px; /* Adiciona espaço abaixo de cada campo */
+}
+
+/* Configura os nomes dos campos do formulário */
+.input-group label {
+    display: block; /* Faz o texto ocupar uma linha própria */
+
+    font-size: 14px; /* Define o tamanho da letra */
+
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    margin-bottom: 8px; /* Adiciona espaço abaixo do texto */
+
+    color: var(--texto); /* Define a cor do texto */
+}
+
+/* Configura a caixa que envolve o ícone e o campo de entrada */
+.input-box {
+    height: 52px; /* Define a altura da caixa */
+
+    border: 1px solid #d5d5d5; /* Adiciona uma borda cinza */
+
+    border-radius: 8px; /* Arredonda os cantos */
+
+    display: flex; /* Coloca o ícone e o campo lado a lado */
+
+    align-items: center; /* Centraliza os elementos verticalmente */
+
+    padding: 0 15px; /* Adiciona espaçamento nas laterais */
+
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Aplica um efeito quando algum campo dentro da caixa recebe foco */
+.input-box:focus-within {
+    border-color: var(--amarelo); /* Muda a borda para amarelo */
+
+    /* Adiciona uma sombra amarela ao redor da caixa */
+    box-shadow:
+        0 0 0 3px rgba(255, 196, 0, .15);
+}
+
+/* Configura os ícones que aparecem nos campos */
+.input-box i {
+    color: #777; /* Define a cor cinza */
+
+    margin-right: 12px; /* Adiciona espaço à direita do ícone */
+}
+
+/* Configura os campos onde o usuário digita */
+.input-box input {
+    width: 100%; /* Ocupa toda a largura disponível */
+
+    height: 100%; /* Ocupa toda a altura da caixa */
+
+    border: none; /* Remove a borda padrão */
+
+    outline: none; /* Remove o contorno padrão ao clicar */
+
+    font-size: 15px; /* Define o tamanho da letra */
+}
+
+/* Configura o texto de orientação que aparece dentro do campo */
+.input-box input::placeholder {
+    color: #999; /* Define a cor cinza do texto */
+}
+
+
+/* ================= MOSTRAR SENHA ================= */
+
+/* Configura o botão utilizado para mostrar ou esconder a senha */
+.show-password {
+    background: none; /* Remove a cor de fundo */
+
+    border: none; /* Remove a borda */
+
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+
+    font-size: 17px; /* Define o tamanho do ícone */
+
+    margin: 0; /* Remove as margens */
+
+    padding: 5px; /* Adiciona espaçamento interno */
+}
+
+/* Configura o ícone que fica dentro do botão de mostrar senha */
+.show-password i {
+    margin: 0; /* Remove a margem do ícone */
+}
+
+
+/* ================= OPÇÕES ================= */
+
+/* Organiza as opções adicionais do login */
+.login-options {
+    display: flex; /* Coloca os elementos lado a lado */
+
+    align-items: center; /* Alinha os elementos verticalmente */
+
+    justify-content: space-between; /* Separa os elementos */
+
+    font-size: 13px; /* Define o tamanho da letra */
+
+    margin-bottom: 25px; /* Adiciona espaço abaixo */
+}
+
+/* Configura o texto e o campo de seleção */
+.login-options label {
+    display: flex; /* Coloca os elementos lado a lado */
+
+    align-items: center; /* Alinha os elementos verticalmente */
+
+    gap: 6px; /* Define o espaço entre os elementos */
+
+    color: #555; /* Define a cor cinza */
+}
+
+/* Configura a cor do campo de seleção */
+.login-options input {
+    accent-color: var(--amarelo); /* Define a cor amarela do controle */
+}
+
+/* Configura os links das opções de login */
+.login-options a {
+    color: var(--azul); /* Define a cor azul */
+
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    text-decoration: none; /* Remove o sublinhado */
+}
+
+/* Altera a cor do link quando o mouse passa por cima */
+.login-options a:hover {
+    color: #d49f00; /* Muda a cor para um amarelo mais escuro */
+}
+
+
+/* ================= BOTÃO ================= */
+
+/* Configura o botão principal de entrar */
+.btn-login-page {
+    width: 100%; /* Faz o botão ocupar toda a largura disponível */
+
+    height: 53px; /* Define a altura */
+
+    border: none; /* Remove a borda */
+
+    border-radius: 8px; /* Arredonda os cantos */
+
+    background: var(--amarelo); /* Define o fundo amarelo */
+
+    color: #111; /* Define a cor do texto */
+
+    font-size: 16px; /* Define o tamanho da letra */
+
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+
+    display: flex; /* Ativa o Flexbox */
+
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+
+    gap: 12px; /* Define o espaço entre o texto e o ícone */
+
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Efeito aplicado ao botão quando o mouse passa por cima */
+.btn-login-page:hover {
+    background: #eab400; /* Escurece um pouco o fundo amarelo */
+
+    transform: translateY(-2px); /* Move o botão 2 pixels para cima */
+}
+
+
+/* ================= CADASTRO ================= */
+
+/* Configura a área que direciona o usuário para o cadastro */
+.register-link {
+    text-align: center; /* Centraliza o texto */
+
+    margin-top: 25px; /* Adiciona espaço acima */
+
+    padding-top: 22px; /* Adiciona espaçamento interno na parte superior */
+
+    border-top: 1px solid #e5e5e5; /* Adiciona uma linha divisória */
+}
+
+/* Configura o texto que acompanha o link de cadastro */
+.register-link p {
+    display: inline; /* Mantém o parágrafo na mesma linha do link */
+
+    font-size: 14px; /* Define o tamanho da letra */
+
+    color: #666; /* Define a cor cinza */
+}
+
+/* Configura o link para a página de cadastro */
+.register-link a {
+    color: var(--azul); /* Define a cor azul */
+
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    text-decoration: none; /* Remove o sublinhado */
+
+    margin-left: 4px; /* Adiciona espaço à esquerda */
+}
+
+/* Altera a cor do link quando o mouse passa por cima */
+.register-link a:hover {
+    color: #d49f00; /* Muda a cor para amarelo escuro */
+}
+
+
+/* ================= VOLTAR ================= */
+
+/* Configura o link para voltar à página inicial */
+.back-home {
+    display: flex; /* Ativa o Flexbox */
+
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+
+    align-items: center; /* Centraliza os elementos verticalmente */
+
+    gap: 8px; /* Define o espaço entre o ícone e o texto */
+
+    margin-top: 25px; /* Adiciona espaço acima */
+
+    color: #777; /* Define a cor cinza */
+
+    font-size: 13px; /* Define o tamanho da letra */
+
+    text-decoration: none; /* Remove o sublinhado */
+}
+
+/* Altera a cor do link quando o mouse passa por cima */
+.back-home:hover {
+    color: var(--azul); /* Muda a cor para azul */
+}
+
+
+/* ================= RESPONSIVIDADE ================= */
+
+/* Aplica alterações quando a tela possui até 500 pixels de largura */
+@media (max-width: 500px) {
+
+    .login-page {
+        padding: 20px 15px; /* Diminui o espaçamento interno da página */
+    }
+
+    .login-box {
+        padding: 30px 25px; /* Diminui o espaçamento interno da caixa */
+    }
+
+    .login-logo {
+        margin-bottom: 20px; /* Diminui o espaço abaixo da logo */
+    }
+
+    .logo-text strong {
+        font-size: 36px; /* Diminui o tamanho do texto principal da logo */
+    }
+
+    .logo-icon {
+        font-size: 42px; /* Diminui o tamanho do ícone */
+    }
+
+    .login-options {
+        flex-direction: column; /* Coloca as opções uma abaixo da outra */
+
+        align-items: flex-start; /* Alinha as opções à esquerda */
+
+        gap: 12px; /* Define o espaço entre as opções */
+    }
+
+}

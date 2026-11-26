@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<!-- Informa ao navegador que estamos utilizando HTML5. -->
+
+<html lang="pt-BR">
+<!-- Define o idioma da página como português do Brasil. -->
+
+<head>
+    <!-- Início das configurações da página. -->
+
+    <meta charset="UTF-8">
+    <!-- Permite utilizar acentos e caracteres especiais. -->
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <!-- Faz a página se adaptar a celulares, tablets e computadores. -->
+
+    <title>MMA - Meu Serviço Minha Arte</title>
+    <!-- Define o nome que aparece na aba do navegador. -->
+
+    <link rel="stylesheet" href="css/index.css">
+    <!-- Conecta o arquivo CSS responsável pelo visual da página. -->
+
+    <!-- Ícones -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Importa a biblioteca Font Awesome, que fornece os ícones utilizados no site. -->
+
+</head>
+<!-- Fim das configurações da página. -->
+
+
+<body>
+<!-- Início do conteúdo que será exibido no site. -->
+
+
+    <!-- ================= HEADER ================= -->
+    <!-- Cabeçalho principal do site. -->
+
+    <header class="header">
+    <!-- Cria o cabeçalho e aplica a classe header para estilização no CSS. -->
+
+
+        <!-- LOGO -->
+        <!-- Área onde fica a logo da empresa. -->
+
+        <div class="logo">
+        <!-- Agrupa os elementos que formam a logo. -->
+
+            <div class="logo-icon">
+                <!-- Área que contém o ícone da logo. -->
+
+                <i class="fa-solid fa-house"></i>
+                <!-- Mostra o ícone de uma casa usando Font Awesome. -->
+
+            </div>
+
+            <div class="logo-text">
+            <!-- Área que contém o nome e o slogan da empresa. -->
+
+                <strong>MMA</strong>
+                <!-- Exibe o nome MMA em destaque. -->
+
+                <span>
+                    MEU SERVIÇO MINHA ARTE
+                </span>
+                <!-- Exibe o nome completo da empresa. -->
+
+            </div>
+            <!-- Fim da área de texto da logo. -->
+
+        </div>
+        <!-- Fim da logo. -->
+
+
+        <!-- MENU -->
+        <!-- Menu de navegação entre as páginas do site. -->
+
+        <nav class="menu">
+        <!-- A tag nav agrupa os links de navegação. -->
+
+            <a href="/" class="active">
+                Início
+            </a>
+            <!-- Leva para a página inicial. A classe active indica a página atual. -->
+
+            <a href="/servicos">
+                Serviços
+            </a>
+            <!-- Leva para a página de serviços. -->
+
+            <a href="#">
+                Profissionais
+            </a>
+            <!-- Link reservado para a página de profissionais. -->
+
+            <a href="#">
+                Orçamentos
+            </a>
+            <!-- Link reservado para a página de orçamentos. -->
+
+            <a href="/projetos">
+                Projetos
+            </a>
+            <!-- Leva para a página de projetos. -->
+
+            <a href="/sobre">
+                Sobre nós
+            </a>
+            <!-- Leva para a página sobre a empresa. -->
+
+        </nav>
+        <!-- Fim do menu de navegação. -->
+
+
+        <!-- BOTÕES -->
+        <!-- Área dos botões de acesso e cadastro. -->
+
+        <div class="header-buttons">
+        <!-- Agrupa os botões do cabeçalho. -->
+
+            <a href="/login" class="btn-login">
+            <!-- Cria um link para a página de login. -->
+
+                <i class="fa-regular fa-user"></i>
+                <!-- Exibe um ícone de usuário. -->
+
+                Entrar
+                <!-- Texto exibido no botão. -->
+
+            </a>
+            <!-- Fim do botão Entrar. -->
+
+
+            <a href="/cadastro" class="btn-register">
+            <!-- Cria um link para a página de cadastro. -->
+
+                Cadastre-se
+                <!-- Texto exibido no botão. -->
+
+            </a>
+            <!-- Fim do botão Cadastre-se. -->
+
+        </div>
+        <!-- Fim da área dos botões. -->
+
+
+    </header>
+    <!-- Fim do cabeçalho. -->
+
+
+
+    <!-- ================= HERO ================= -->
+    <!-- Seção principal de apresentação do site. -->
+
+    <section class="hero">
+    <!-- Cria a seção principal e aplica a classe hero. -->
+
+
+        <div class="hero-overlay"></div>
+        <!-- Cria uma camada que pode ser utilizada para escurecer a imagem de fundo. -->
+
+
+        <div class="hero-content">
+        <!-- Agrupa os conteúdos principais da seção. -->
+
+
+            <!-- LADO ESQUERDO -->
+            <!-- Área que apresenta a mensagem principal do site. -->
+
+            <div class="hero-text">
+            <!-- Cria o espaço destinado aos textos e botões. -->
+
+
+                <h1>
+                <!-- Título principal da página. -->
+
+                    Conectamos você<br>
+                    <!-- Exibe o texto e quebra a linha. -->
+
+                    aos <span>melhores serviços</span><br>
+                    <!-- A tag span permite destacar uma parte do texto pelo CSS. -->
+
+                    da construção civil
+                    <!-- Continua o título principal. -->
+
+                </h1>
+                <!-- Fim do título principal. -->
+
+
+                <p>
+                <!-- Parágrafo com uma breve apresentação da plataforma. -->
+
+                    Encontre profissionais qualificados,
+                    solicite orçamentos e acompanhe seus
+                    projetos do início ao fim.
+
+                </p>
+                <!-- Fim do parágrafo. -->
+
+
+                <div class="hero-buttons">
+                <!-- Agrupa os botões da seção principal. -->
+
+
+                    <a href="/servicos"
+                       class="btn-primary">
+                    <!-- Cria um botão que direciona para os serviços. -->
+
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <!-- Exibe um ícone de ferramentas. -->
+
+                        Quero contratar um serviço
+                        <!-- Texto do botão. -->
+
+                    </a>
+                    <!-- Fim do botão de contratação. -->
+
+
+                    <a href="#"
+                       class="btn-secondary">
+                    <!-- Cria o segundo botão da seção. -->
+
+                        <i class="fa-regular fa-user"></i>
+                        <!-- Exibe um ícone de usuário. -->
+
+                        Sou profissional
+                        <!-- Texto do botão. -->
+
+                    </a>
+                    <!-- Fim do botão para profissionais. -->
+
+
+                </div>
+                <!-- Fim do agrupamento de botões. -->
+
+
+            </div>
+            <!-- Fim da área de texto. -->
+
+
+
+            <!-- ================= BUSCA ================= -->
+            <!-- Área onde o usuário pode procurar serviços. -->
+
+            <div class="search-box">
+            <!-- Cria a caixa de pesquisa. -->
+
+
+                <h2>
+                    Encontre o serviço ideal
+                </h2>
+                <!-- Título da área de pesquisa. -->
+
+
+                <div class="search-input">
+                <!-- Agrupa o campo de texto e o botão de pesquisa. -->
+
+
+                    <input
+                        type="text"
+                        placeholder="Ex.: Reforma, Elétrica, Pintura..."
+                    >
+                    <!-- Campo onde o usuário pode digitar o serviço desejado. -->
+
+
+                    <button>
+                    <!-- Cria o botão de pesquisa. -->
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <!-- Exibe o ícone de uma lupa. -->
+
+                    </button>
+                    <!-- Fim do botão de pesquisa. -->
+
+
+                </div>
+                <!-- Fim da área de pesquisa. -->
+
+
+
+                <!-- CATEGORIAS -->
+                <!-- Atalhos para os principais tipos de serviços. -->
+
+                <div class="categories">
+                <!-- Agrupa todas as categorias. -->
+
+
+                    <!-- OBRAS -->
+                    <!-- Categoria de obras e reformas. -->
+
+                    <a href="/servicos"
+                       class="category">
+                    <!-- Direciona para a página de serviços. -->
+
+                        <i class="fa-solid fa-hammer"></i>
+                        <!-- Ícone de martelo. -->
+
+                        <span>
+                            Obras e<br>
+                            Reformas
+                        </span>
+                        <!-- Nome da categoria, dividido em duas linhas. -->
+
+                    </a>
+                    <!-- Fim da categoria Obras e Reformas. -->
+
+
+                    <!-- ELÉTRICA -->
+                    <!-- Categoria de serviços elétricos. -->
+
+                    <a href="/eletrica"
+                       class="category">
+                    <!-- Direciona para a página de elétrica. -->
+
+                        <i class="fa-solid fa-bolt"></i>
+                        <!-- Ícone de raio. -->
+
+                        <span>
+                            Elétrica
+                        </span>
+                        <!-- Nome da categoria. -->
+
+                    </a>
+                    <!-- Fim da categoria Elétrica. -->
+
+
+                    <!-- HIDRÁULICA -->
+                    <!-- Categoria de serviços hidráulicos. -->
+
+                    <a href="/hidraulica"
+                       class="category">
+                    <!-- Direciona para a página de hidráulica. -->
+
+                        <i class="fa-solid fa-faucet"></i>
+                        <!-- Ícone de torneira. -->
+
+                        <span>
+                            Hidráulica
+                        </span>
+                        <!-- Nome da categoria. -->
+
+                    </a>
+                    <!-- Fim da categoria Hidráulica. -->
+
+
+                    <!-- PINTURA -->
+                    <!-- Categoria de serviços de pintura. -->
+
+                    <a href="/pintura"
+                       class="category">
+                    <!-- Direciona para a página de pintura. -->
+
+                        <i class="fa-solid fa-paint-roller"></i>
+                        <!-- Ícone de rolo de pintura. -->
+
+                        <span>
+                            Pintura
+                        </span>
+                        <!-- Nome da categoria. -->
+
+                    </a>
+                    <!-- Fim da categoria Pintura. -->
+
+
+                    <!-- OUTROS -->
+                    <!-- Categoria para outros tipos de serviços. -->
+
+                    <a href="/servicos"
+                       class="category">
+                    <!-- Direciona para a página geral de serviços. -->
+
+                        <i class="fa-solid fa-grip"></i>
+                        <!-- Exibe um ícone de grade. -->
+
+                        <span>
+                            Outros<br>
+                            Serviços
+                        </span>
+                        <!-- Nome da categoria, dividido em duas linhas. -->
+
+                    </a>
+                    <!-- Fim da categoria Outros Serviços. -->
+
+
+                </div>
+                <!-- Fim das categorias. -->
+
+
+            </div>
+            <!-- Fim da caixa de pesquisa. -->
+
+
+        </div>
+        <!-- Fim do conteúdo principal da seção hero. -->
+
+
+    </section>
+    <!-- Fim da seção principal. -->
+
+
+
+    <!-- ================= ESTATÍSTICAS ================= -->
+    <!-- Seção que apresenta números e informações da plataforma. -->
+
+    <section class="statistics">
+    <!-- Cria a área de estatísticas. -->
+
+
+        <div class="stat">
+        <!-- Primeiro bloco de estatística. -->
+
+            <div class="stat-icon">
+                <!-- Área do ícone. -->
+
+                <i class="fa-solid fa-users"></i>
+                <!-- Ícone que representa usuários. -->
+
+            </div>
+
+
+            <div>
+            <!-- Agrupa o número e sua descrição. -->
+
+                <strong>
+                    +1.200
+                </strong>
+                <!-- Número de profissionais cadastrados. -->
+
+                <p>
+                    Profissionais<br>
+                    cadastrados
+                </p>
+                <!-- Descrição da estatística. -->
+
+            </div>
+
+        </div>
+        <!-- Fim da primeira estatística. -->
+
+
+
+        <div class="stat">
+        <!-- Segundo bloco de estatística. -->
+
+            <div class="stat-icon">
+
+                <i class="fa-regular fa-file-lines"></i>
+                <!-- Ícone que representa documentos e orçamentos. -->
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    +3.500
+                </strong>
+                <!-- Número de orçamentos realizados. -->
+
+                <p>
+                    Orçamentos<br>
+                    realizados
+                </p>
+                <!-- Descrição da estatística. -->
+
+            </div>
+
+        </div>
+        <!-- Fim da segunda estatística. -->
+
+
+
+        <div class="stat">
+        <!-- Terceiro bloco de estatística. -->
+
+            <div class="stat-icon">
+
+                <i class="fa-regular fa-circle-check"></i>
+                <!-- Ícone de confirmação. -->
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    +2.800
+                </strong>
+                <!-- Número de serviços concluídos. -->
+
+                <p>
+                    Serviços<br>
+                    concluídos
+                </p>
+                <!-- Descrição da estatística. -->
+
+            </div>
+
+        </div>
+        <!-- Fim da terceira estatística. -->
+
+
+
+        <div class="stat">
+        <!-- Quarto bloco de estatística. -->
+
+            <div class="stat-icon">
+
+                <i class="fa-regular fa-star"></i>
+                <!-- Ícone de estrela para representar avaliação. -->
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    4,8/5
+                </strong>
+                <!-- Nota média de avaliação dos clientes. -->
+
+                <p>
+                    Avaliação dos<br>
+                    clientes
+                </p>
+                <!-- Descrição da estatística. -->
+
+            </div>
+
+        </div>
+        <!-- Fim da quarta estatística. -->
+
+
+    </section>
+    <!-- Fim da seção de estatísticas. -->
+
+
+
+    <!-- ================= COMO FUNCIONA ================= -->
+    <!-- Seção que explica como utilizar a plataforma. -->
+
+    <section class="how-it-works">
+    <!-- Cria a seção Como funciona. -->
+
+
+        <h2>
+            Como funciona?
+        </h2>
+        <!-- Título da seção. -->
+
+
+        <div class="steps">
+        <!-- Agrupa as etapas de utilização do site. -->
+
+
+            <!-- PASSO 1 -->
+            <!-- Primeira etapa: encontrar um serviço. -->
+
+            <div class="step">
+            <!-- Cria o primeiro bloco da etapa. -->
+
+
+                <div class="step-icon">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <!-- Ícone de lupa para representar uma busca. -->
+
+                </div>
+
+
+                <div class="step-content">
+                <!-- Agrupa o título e a explicação da etapa. -->
+
+
+                    <h3>
+                        1. Encontre
+                    </h3>
+                    <!-- Nome da primeira etapa. -->
+
+
+                    <p>
+                        Busque por serviços ou
+                        profissionais de confiança
+                        perto de você.
+                    </p>
+                    <!-- Explica que o usuário pode procurar profissionais. -->
+
+
+                </div>
+                <!-- Fim do conteúdo da primeira etapa. -->
+
+
+            </div>
+            <!-- Fim do passo 1. -->
+
+
+
+            <!-- PASSO 2 -->
+            <!-- Segunda etapa: solicitar um orçamento. -->
+
+            <div class="step">
+
+
+                <div class="step-icon">
+
+                    <i class="fa-regular fa-file-lines"></i>
+                    <!-- Ícone de documento para representar o orçamento. -->
+
+                </div>
+
+
+                <div class="step-content">
+
+
+                    <h3>
+                        2. Solicite um orçamento
+                    </h3>
+                    <!-- Nome da segunda etapa. -->
+
+
+                    <p>
+                        Receba propostas e compare
+                        preços, prazos e avaliações.
+                    </p>
+                    <!-- Explica como o usuário pode comparar propostas. -->
+
+
+                </div>
+
+
+            </div>
+            <!-- Fim do passo 2. -->
+
+
+
+            <!-- PASSO 3 -->
+            <!-- Terceira etapa: contratar um profissional. -->
+
+            <div class="step">
+
+
+                <div class="step-icon">
+
+                    <i class="fa-regular fa-handshake"></i>
+                    <!-- Ícone de aperto de mãos para representar um acordo. -->
+
+                </div>
+
+
+                <div class="step-content">
+
+
+                    <h3>
+                        3. Contrate com segurança
+                    </h3>
+                    <!-- Nome da terceira etapa. -->
+
+
+                    <p>
+                        Escolha o melhor profissional
+                        e acompanhe tudo pela plataforma.
+                    </p>
+                    <!-- Explica que o usuário escolhe o profissional. -->
+
+
+                </div>
+
+
+            </div>
+            <!-- Fim do passo 3. -->
+
+
+
+            <!-- PASSO 4 -->
+            <!-- Quarta etapa: acompanhar o andamento do projeto. -->
+
+            <div class="step">
+
+
+                <div class="step-icon">
+
+                    <i class="fa-regular fa-circle-check"></i>
+                    <!-- Ícone de confirmação. -->
+
+                </div>
+
+
+                <div class="step-content">
+
+
+                    <h3>
+                        4. Acompanhe o projeto
+                    </h3>
+                    <!-- Nome da quarta etapa. -->
+
+
+                    <p>
+                        Monitore o andamento do serviço
+                        até a conclusão.
+                    </p>
+                    <!-- Explica que o cliente pode acompanhar o serviço. -->
+
+
+                </div>
+
+
+            </div>
+            <!-- Fim do passo 4. -->
+
+
+        </div>
+        <!-- Fim das etapas. -->
+
+
+    </section>
+    <!-- Fim da seção Como funciona. -->
+
+
+
+    <!-- ================= BANNER FINAL ================= -->
+    <!-- Última seção de destaque da página inicial. -->
+
+    <section class="bottom-banner">
+    <!-- Cria o banner que aparece no final da página. -->
+
+
+        <div class="banner-icon">
+
+            <i class="fa-solid fa-house"></i>
+            <!-- Ícone de casa no banner. -->
+
+        </div>
+
+
+        <h2>
+            Transforme seu projeto em realidade
+            com a MMA!
+        </h2>
+        <!-- Mensagem principal do banner. -->
+
+
+        <a href="/servicos">
+        <!-- Cria um link para a página de serviços. -->
+
+            Comece agora
+            <!-- Texto do link. -->
+
+            <i class="fa-solid fa-chevron-right"></i>
+            <!-- Ícone de seta para a direita. -->
+
+        </a>
+        <!-- Fim do link. -->
+
+
+    </section>
+    <!-- Fim do banner final. -->
+
+
+
+</body>
+<!-- Fim do conteúdo visível da página. -->
+
+
+</html>
+<!-- Fim do documento HTML. -->

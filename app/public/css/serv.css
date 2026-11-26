@@ -1,0 +1,764 @@
+
+/* ================= RESET ================= */
+
+/* Remove as margens e os espaçamentos padrões de todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+
+    /* Faz a largura e a altura incluírem o conteúdo, o padding e a borda */
+    box-sizing: border-box;
+}
+
+/* Define as cores principais do site como variáveis */
+:root {
+    --azul: #061a2d;       /* Azul escuro utilizado no site */
+    --azul-claro: #102c45; /* Azul mais claro */
+    --amarelo: #ffc400;    /* Amarelo utilizado nos detalhes */
+    --branco: #ffffff;     /* Cor branca */
+    --cinza: #f4f4f4;      /* Cinza utilizado no fundo */
+    --texto: #111827;      /* Cor principal dos textos */
+}
+
+/* Configurações gerais da página */
+body {
+    font-family: Arial, Helvetica, sans-serif; /* Define a fonte dos textos */
+    background: var(--cinza); /* Define a cor de fundo */
+    color: var(--texto); /* Define a cor padrão dos textos */
+}
+
+/* ================= CABEÇALHO ================= */
+
+/* Organiza e estiliza o cabeçalho do site */
+.header {
+    min-height: 110px; /* Define a altura mínima do cabeçalho */
+    background: var(--azul); /* Define o fundo azul */
+    display: flex; /* Ativa o Flexbox para organizar os elementos */
+    align-items: center; /* Centraliza os elementos verticalmente */
+    justify-content: space-between; /* Distribui os elementos pelo espaço disponível */
+    padding: 15px 5%; /* Adiciona espaçamento interno */
+    gap: 25px; /* Define o espaço entre os elementos */
+    position: relative; /* Permite controlar a posição do cabeçalho */
+    z-index: 10; /* Mantém o cabeçalho acima de outros elementos */
+}
+
+/* LOGO */
+
+/* Organiza os elementos que formam a logo */
+.logo {
+    display: flex; /* Coloca os elementos lado a lado */
+    align-items: center; /* Alinha os elementos verticalmente */
+    gap: 8px; /* Define o espaço entre o ícone e o texto */
+    color: white; /* Define a cor branca */
+    flex-shrink: 0; /* Impede que a logo diminua de tamanho */
+}
+
+/* Configura o ícone da logo */
+.logo-icon {
+    font-size: 48px; /* Define o tamanho do ícone */
+    color: white; /* Define a cor branca */
+}
+
+/* Organiza os textos que acompanham a logo */
+.logo-text {
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Coloca os textos um abaixo do outro */
+}
+
+/* Configura o texto principal da logo */
+.logo-text strong {
+    font-size: 42px; /* Define o tamanho da letra */
+    line-height: 40px; /* Define a altura da linha */
+    letter-spacing: -2px; /* Aproxima as letras */
+}
+
+/* Configura o texto menor da logo */
+.logo-text span {
+    font-size: 9px; /* Define o tamanho da letra */
+    letter-spacing: .5px; /* Aumenta um pouco o espaço entre as letras */
+}
+
+/* MENU */
+
+/* Organiza os links de navegação do site */
+.menu {
+    display: flex; /* Coloca os links lado a lado */
+    align-items: center; /* Alinha os links verticalmente */
+    justify-content: center; /* Centraliza os links */
+    gap: 25px; /* Define o espaço entre os links */
+}
+
+/* Configura os links do menu */
+.menu a {
+    color: white; /* Define a cor branca */
+    text-decoration: none; /* Remove o sublinhado */
+    font-size: 15px; /* Define o tamanho da letra */
+    font-weight: bold; /* Deixa o texto em negrito */
+    padding: 15px 0; /* Adiciona espaçamento interno */
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Altera a cor do link quando o mouse passa por cima */
+.menu a:hover {
+    color: var(--amarelo); /* Muda a cor para amarelo */
+}
+
+/* Destaca o link da página que está aberta */
+.menu a.active {
+    color: white; /* Mantém o texto branco */
+    border-bottom: 3px solid var(--amarelo); /* Adiciona uma linha amarela abaixo do link */
+}
+
+/* BOTÕES */
+
+/* Organiza os botões de login e cadastro */
+.header-buttons {
+    display: flex; /* Coloca os botões lado a lado */
+    align-items: center; /* Centraliza os botões verticalmente */
+    gap: 12px; /* Define o espaço entre os botões */
+    flex-shrink: 0; /* Impede que os botões diminuam */
+}
+
+/* Configurações compartilhadas pelos dois botões */
+.btn-login,
+.btn-register {
+    min-height: 45px; /* Define a altura mínima */
+    padding: 0 18px; /* Adiciona espaçamento nas laterais */
+    border-radius: 8px; /* Arredonda os cantos */
+    font-size: 14px; /* Define o tamanho da letra */
+    font-weight: bold; /* Deixa o texto em negrito */
+    text-decoration: none; /* Remove o sublinhado */
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+    gap: 8px; /* Define o espaço entre texto e ícone */
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Estiliza o botão de login */
+.btn-login {
+    background: transparent; /* Deixa o fundo transparente */
+    color: white; /* Define o texto branco */
+    border: 1px solid white; /* Adiciona uma borda branca */
+}
+
+/* Altera a aparência do botão de login ao passar o mouse */
+.btn-login:hover {
+    background: white; /* Muda o fundo para branco */
+    color: var(--azul); /* Muda o texto para azul */
+}
+
+/* Estiliza o botão de cadastro */
+.btn-register {
+    background: var(--amarelo); /* Define o fundo amarelo */
+    color: #111; /* Define o texto escuro */
+    border: 1px solid var(--amarelo); /* Adiciona uma borda amarela */
+}
+
+/* Altera a cor do botão de cadastro ao passar o mouse */
+.btn-register:hover {
+    background: #eab400; /* Escurece um pouco o amarelo */
+}
+
+/* ================= TÍTULO DAS PÁGINAS ================= */
+
+/* Organiza a área do título das páginas */
+.page-title {
+    text-align: center; /* Centraliza os textos */
+    padding: 65px 20px 45px; /* Adiciona espaçamento interno */
+}
+
+/* Configura o título principal */
+.page-title h1 {
+    color: var(--azul); /* Define a cor azul */
+    font-size: 36px; /* Define o tamanho do título */
+    margin-bottom: 18px; /* Adiciona espaço abaixo do título */
+}
+
+/* Configura os ícones que aparecem no título */
+.page-title h1 i {
+    color: var(--amarelo); /* Define a cor amarela */
+    margin-right: 10px; /* Adiciona espaço à direita do ícone */
+}
+
+/* Configura o parágrafo abaixo do título */
+.page-title p {
+    font-size: 17px; /* Define o tamanho da letra */
+    color: #555; /* Define a cor cinza */
+    line-height: 1.6; /* Aumenta o espaço entre as linhas */
+    max-width: 750px; /* Limita a largura do texto */
+    margin: auto; /* Centraliza o parágrafo */
+}
+
+/* ================= SERVIÇOS ================= */
+
+/* Organiza os cartões de serviços */
+.service-container {
+    max-width: 1250px; /* Define a largura máxima */
+    margin: 0 auto; /* Centraliza o conteúdo */
+    padding: 20px 25px 70px; /* Define os espaçamentos internos */
+
+    display: grid; /* Ativa o sistema de grade */
+    grid-template-columns: repeat(4, 1fr); /* Cria quatro colunas iguais */
+    gap: 25px; /* Define o espaço entre os cartões */
+}
+
+/* Configura cada cartão de serviço */
+.service-card {
+    background: white; /* Define o fundo branco */
+    border-radius: 14px; /* Arredonda os cantos */
+    padding: 30px 23px; /* Adiciona espaçamento interno */
+    min-height: 300px; /* Define a altura mínima */
+
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Organiza os elementos em coluna */
+    align-items: flex-start; /* Alinha os elementos à esquerda */
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .07); /* Adiciona uma sombra */
+    transition: .3s; /* Suaviza as animações */
+}
+
+/* Efeito aplicado ao cartão quando o mouse passa por cima */
+.service-card:hover {
+    transform: translateY(-5px); /* Move o cartão 5 pixels para cima */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12); /* Aumenta a sombra */
+}
+
+/* ÍCONES DOS SERVIÇOS */
+
+/* Configura os espaços dos ícones dos serviços */
+.service-icon {
+    width: 65px; /* Define a largura */
+    height: 65px; /* Define a altura */
+    background: var(--azul); /* Define o fundo azul */
+    color: var(--amarelo); /* Define a cor do ícone */
+    border-radius: 50%; /* Transforma o espaço em um círculo */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o ícone verticalmente */
+    justify-content: center; /* Centraliza o ícone horizontalmente */
+
+    font-size: 28px; /* Define o tamanho do ícone */
+    margin-bottom: 22px; /* Adiciona espaço abaixo do ícone */
+}
+
+/* Configura os títulos dos cartões de serviço */
+.service-card h2 {
+    color: var(--azul); /* Define a cor azul */
+    font-size: 20px; /* Define o tamanho do título */
+    margin-bottom: 15px; /* Adiciona espaço abaixo do título */
+}
+
+/* Configura os parágrafos dos cartões */
+.service-card p {
+    color: #555; /* Define a cor cinza */
+    font-size: 15px; /* Define o tamanho da letra */
+    line-height: 1.6; /* Define o espaço entre as linhas */
+    margin-bottom: 25px; /* Adiciona espaço abaixo do parágrafo */
+}
+
+/* Configura os links dentro dos cartões */
+.service-card a {
+    color: var(--azul); /* Define a cor azul */
+    text-decoration: none; /* Remove o sublinhado */
+    font-weight: bold; /* Deixa o texto em negrito */
+    font-size: 15px; /* Define o tamanho da letra */
+    margin-top: auto; /* Empurra o link para a parte inferior do cartão */
+
+    display: flex; /* Coloca o texto e o ícone lado a lado */
+    align-items: center; /* Alinha os elementos verticalmente */
+    gap: 10px; /* Define o espaço entre eles */
+
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Configura os ícones dos links */
+.service-card a i {
+    color: var(--amarelo); /* Define a cor amarela */
+}
+
+/* Muda a cor do link quando o mouse passa por cima */
+.service-card a:hover {
+    color: #d49f00; /* Escurece a cor do texto */
+}
+
+/* ================= BANNER DE SERVIÇOS ================= */
+
+/* Configura o banner que aparece abaixo dos serviços */
+.service-banner {
+    max-width: 1200px; /* Define a largura máxima */
+    margin: 0 auto 60px; /* Centraliza e adiciona espaço abaixo */
+    padding: 35px 45px; /* Define o espaçamento interno */
+
+    background: var(--azul); /* Define o fundo azul */
+    border-radius: 14px; /* Arredonda os cantos */
+    color: white; /* Define a cor dos textos */
+
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Organiza os elementos em coluna */
+    align-items: center; /* Centraliza os elementos */
+    text-align: center; /* Centraliza os textos */
+}
+
+/* Configura o título do banner */
+.service-banner h2 {
+    font-size: 25px; /* Define o tamanho do título */
+    margin-bottom: 12px; /* Adiciona espaço abaixo */
+}
+
+/* Configura o parágrafo do banner */
+.service-banner p {
+    font-size: 16px; /* Define o tamanho da letra */
+    color: #e0e0e0; /* Define uma cor branca acinzentada */
+    margin-bottom: 22px; /* Adiciona espaço abaixo */
+    line-height: 1.5; /* Define o espaço entre as linhas */
+}
+
+/* Configura o botão do banner */
+.service-banner button {
+    min-height: 50px; /* Define a altura mínima */
+    padding: 0 25px; /* Adiciona espaçamento nas laterais */
+    background: var(--amarelo); /* Define o fundo amarelo */
+    color: #111; /* Define a cor do texto */
+    border: none; /* Remove a borda */
+    border-radius: 8px; /* Arredonda os cantos */
+
+    font-size: 15px; /* Define o tamanho da letra */
+    font-weight: bold; /* Deixa o texto em negrito */
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza os elementos verticalmente */
+    gap: 12px; /* Define o espaço entre os elementos */
+
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Altera a aparência do botão ao passar o mouse */
+.service-banner button:hover {
+    background: #eab400; /* Escurece o fundo amarelo */
+}
+
+/* ================= PROJETOS ================= */
+
+/* Organiza os cartões de projetos */
+.projects-container {
+    max-width: 1250px; /* Define a largura máxima */
+    margin: 0 auto; /* Centraliza o conteúdo */
+    padding: 20px 25px 70px; /* Define os espaçamentos internos */
+
+    display: grid; /* Ativa o sistema de grade */
+    grid-template-columns: repeat(3, 1fr); /* Cria três colunas iguais */
+    gap: 25px; /* Define o espaço entre os cartões */
+}
+
+/* Configura cada cartão de projeto */
+.project-card {
+    background: white; /* Define o fundo branco */
+    border-radius: 14px; /* Arredonda os cantos */
+    overflow: hidden; /* Esconde o conteúdo que ultrapassar os limites */
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .07); /* Adiciona uma sombra */
+    transition: .3s; /* Suaviza as animações */
+}
+
+/* Efeito aplicado ao cartão quando o mouse passa por cima */
+.project-card:hover {
+    transform: translateY(-5px); /* Move o cartão para cima */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12); /* Aumenta a sombra */
+}
+
+/* IMAGEM DOS PROJETOS */
+
+/* Configura a área que representa a imagem do projeto */
+.project-image {
+    height: 190px; /* Define a altura */
+    background: var(--azul); /* Define o fundo azul */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+
+    color: var(--amarelo); /* Define a cor do ícone */
+    font-size: 65px; /* Define o tamanho do ícone */
+}
+
+/* CONTEÚDO */
+
+/* Define o espaçamento interno do conteúdo dos projetos */
+.project-content {
+    padding: 25px; /* Adiciona espaço ao redor do conteúdo */
+}
+
+/* Configura as etiquetas dos projetos */
+.project-content span {
+    display: inline-block; /* Permite definir espaçamento e dimensões */
+    background: #fff3c4; /* Define o fundo amarelo claro */
+    color: #725600; /* Define a cor do texto */
+
+    padding: 6px 12px; /* Adiciona espaçamento interno */
+    border-radius: 20px; /* Arredonda bastante os cantos */
+
+    font-size: 12px; /* Define o tamanho da letra */
+    font-weight: bold; /* Deixa o texto em negrito */
+    margin-bottom: 15px; /* Adiciona espaço abaixo */
+}
+
+/* Configura os títulos dos projetos */
+.project-content h2 {
+    color: var(--azul); /* Define a cor azul */
+    font-size: 21px; /* Define o tamanho do título */
+    margin-bottom: 12px; /* Adiciona espaço abaixo */
+}
+
+/* Configura os parágrafos dos projetos */
+.project-content p {
+    color: #555; /* Define a cor cinza */
+    font-size: 15px; /* Define o tamanho da letra */
+    line-height: 1.6; /* Define o espaço entre as linhas */
+    margin-bottom: 22px; /* Adiciona espaço abaixo */
+}
+
+/* Configura os links dos projetos */
+.project-content a {
+    color: var(--azul); /* Define a cor azul */
+    text-decoration: none; /* Remove o sublinhado */
+    font-weight: bold; /* Deixa o texto em negrito */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Alinha o conteúdo verticalmente */
+    gap: 10px; /* Define o espaço entre o texto e o ícone */
+
+    transition: .3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Configura os ícones dos links */
+.project-content a i {
+    color: var(--amarelo); /* Define a cor amarela */
+}
+
+/* Muda a cor do link quando o mouse passa por cima */
+.project-content a:hover {
+    color: #d49f00; /* Escurece a cor do texto */
+}
+
+/* ================= SOBRE NÓS ================= */
+
+/* Organiza a área principal da página Sobre Nós */
+.about-container {
+    max-width: 1200px; /* Define a largura máxima */
+    margin: 0 auto 50px; /* Centraliza e adiciona espaço abaixo */
+    padding: 35px; /* Define o espaçamento interno */
+
+    background: white; /* Define o fundo branco */
+    border-radius: 15px; /* Arredonda os cantos */
+
+    display: grid; /* Ativa o sistema de grade */
+    grid-template-columns: 2fr 1fr; /* Cria duas colunas, sendo a primeira maior */
+    align-items: center; /* Centraliza os elementos verticalmente */
+    gap: 50px; /* Define o espaço entre as colunas */
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .06); /* Adiciona uma sombra */
+}
+
+/* TEXTO SOBRE */
+
+/* Configura o título da seção Sobre Nós */
+.about-text h2 {
+    color: var(--azul); /* Define a cor azul */
+    font-size: 28px; /* Define o tamanho do título */
+    margin-bottom: 22px; /* Adiciona espaço abaixo */
+}
+
+/* Configura os parágrafos da seção Sobre Nós */
+.about-text p {
+    color: #555; /* Define a cor cinza */
+    font-size: 16px; /* Define o tamanho da letra */
+    line-height: 1.8; /* Define o espaço entre as linhas */
+    margin-bottom: 15px; /* Adiciona espaço abaixo */
+}
+
+/* ÍCONE SOBRE */
+
+/* Configura a área que contém a logo na página Sobre Nós */
+.about-icon {
+    min-height: 250px; /* Define a altura mínima */
+    background: var(--azul); /* Define o fundo azul */
+    color: white; /* Define a cor branca */
+    border-radius: 15px; /* Arredonda os cantos */
+
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Organiza os elementos em coluna */
+    align-items: center; /* Centraliza os elementos horizontalmente */
+    justify-content: center; /* Centraliza os elementos verticalmente */
+
+    gap: 10px; /* Define o espaço entre os elementos */
+}
+
+/* Configura o ícone dentro da área da logo */
+.about-icon i {
+    color: var(--amarelo); /* Define a cor amarela */
+    font-size: 65px; /* Define o tamanho do ícone */
+    margin-bottom: 10px; /* Adiciona espaço abaixo */
+}
+
+/* Configura o texto principal da logo */
+.about-icon strong {
+    font-size: 42px; /* Define o tamanho da letra */
+    letter-spacing: -2px; /* Aproxima as letras */
+}
+
+/* Configura o texto menor da logo */
+.about-icon span {
+    font-size: 13px; /* Define o tamanho da letra */
+    letter-spacing: .5px; /* Aumenta o espaço entre as letras */
+}
+
+/* ================= MISSÃO, VISÃO E VALORES ================= */
+
+/* Organiza os três cartões de missão, visão e valores */
+.mission-container {
+    max-width: 1200px; /* Define a largura máxima */
+    margin: 0 auto 70px; /* Centraliza e adiciona espaço abaixo */
+    padding: 10px 20px; /* Define o espaçamento interno */
+
+    display: grid; /* Ativa o sistema de grade */
+    grid-template-columns: repeat(3, 1fr); /* Cria três colunas iguais */
+    gap: 25px; /* Define o espaço entre os cartões */
+}
+
+/* Configura cada cartão de missão, visão e valores */
+.mission-card {
+    background: white; /* Define o fundo branco */
+    padding: 35px 25px; /* Adiciona espaçamento interno */
+    border-radius: 14px; /* Arredonda os cantos */
+    text-align: center; /* Centraliza os textos */
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .06); /* Adiciona uma sombra */
+    transition: .3s; /* Suaviza as animações */
+}
+
+/* Efeito aplicado ao cartão quando o mouse passa por cima */
+.mission-card:hover {
+    transform: translateY(-5px); /* Move o cartão para cima */
+}
+
+/* Configura os ícones dos cartões */
+.mission-card i {
+    width: 65px; /* Define a largura */
+    height: 65px; /* Define a altura */
+    background: var(--azul); /* Define o fundo azul */
+    color: var(--amarelo); /* Define a cor do ícone */
+    border-radius: 50%; /* Transforma o espaço em um círculo */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o ícone verticalmente */
+    justify-content: center; /* Centraliza o ícone horizontalmente */
+
+    font-size: 27px; /* Define o tamanho do ícone */
+    margin: 0 auto 20px; /* Centraliza e adiciona espaço abaixo */
+}
+
+/* Configura os títulos dos cartões */
+.mission-card h2 {
+    color: var(--azul); /* Define a cor azul */
+    font-size: 22px; /* Define o tamanho do título */
+    margin-bottom: 15px; /* Adiciona espaço abaixo */
+}
+
+/* Configura os textos dos cartões */
+.mission-card p {
+    color: #555; /* Define a cor cinza */
+    font-size: 15px; /* Define o tamanho da letra */
+    line-height: 1.7; /* Define o espaço entre as linhas */
+}
+
+/* ================= RESPONSIVIDADE ================= */
+
+/* Aplica alterações quando a tela possui até 1100 pixels de largura */
+@media (max-width: 1100px) {
+
+    .header {
+        flex-wrap: wrap; /* Permite que os elementos ocupem mais de uma linha */
+        justify-content: center; /* Centraliza os elementos do cabeçalho */
+    }
+
+    .menu {
+        gap: 18px; /* Diminui o espaço entre os links */
+    }
+
+    .menu a {
+        font-size: 14px; /* Diminui o tamanho da letra */
+    }
+
+    .service-container {
+        grid-template-columns: repeat(2, 1fr); /* Organiza os serviços em duas colunas */
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr); /* Organiza os projetos em duas colunas */
+    }
+
+    .service-banner {
+        margin-left: 25px; /* Adiciona margem à esquerda */
+        margin-right: 25px; /* Adiciona margem à direita */
+    }
+
+    .about-container {
+        margin-left: 25px; /* Adiciona margem à esquerda */
+        margin-right: 25px; /* Adiciona margem à direita */
+    }
+}
+
+/* TABLETS */
+
+/* Aplica alterações quando a tela possui até 750 pixels de largura */
+@media (max-width: 750px) {
+
+    .header {
+        flex-direction: column; /* Coloca os elementos do cabeçalho em coluna */
+        padding: 20px; /* Ajusta o espaçamento interno */
+        gap: 18px; /* Define o espaço entre os elementos */
+    }
+
+    .menu {
+        flex-wrap: wrap; /* Permite que os links ocupem mais de uma linha */
+        gap: 15px; /* Diminui o espaço entre os links */
+    }
+
+    .menu a {
+        font-size: 14px; /* Define o tamanho da letra */
+    }
+
+    .header-buttons {
+        width: 100%; /* Faz os botões ocuparem toda a largura disponível */
+        justify-content: center; /* Centraliza os botões */
+    }
+
+    .page-title {
+        padding: 45px 20px 30px; /* Diminui os espaçamentos do título */
+    }
+
+    .page-title h1 {
+        font-size: 29px; /* Diminui o tamanho do título */
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr); /* Mantém duas colunas para os projetos */
+        gap: 15px; /* Diminui o espaço entre os cartões */
+    }
+
+    .about-container {
+        grid-template-columns: 1fr; /* Coloca o texto e o ícone em uma única coluna */
+        gap: 25px; /* Define o espaço entre os elementos */
+        padding: 25px; /* Diminui o espaçamento interno */
+    }
+
+    .about-icon {
+        min-height: 200px; /* Diminui a altura mínima da área do ícone */
+    }
+
+    .mission-container {
+        grid-template-columns: repeat(2, 1fr); /* Organiza os cartões em duas colunas */
+    }
+
+    .service-banner {
+        padding: 30px 20px; /* Diminui o espaçamento interno do banner */
+    }
+}
+
+/* CELULARES */
+
+/* Aplica alterações quando a tela possui até 500 pixels de largura */
+@media (max-width: 500px) {
+
+    .header {
+        padding: 20px 15px; /* Ajusta o espaçamento do cabeçalho */
+    }
+
+    .menu {
+        display: none; /* Esconde o menu em telas pequenas */
+    }
+
+    .logo-text strong {
+        font-size: 36px; /* Diminui o tamanho do texto principal da logo */
+    }
+
+    .logo-icon {
+        font-size: 42px; /* Diminui o tamanho do ícone da logo */
+    }
+
+    .header-buttons {
+        gap: 8px; /* Diminui o espaço entre os botões */
+    }
+
+    .btn-login,
+    .btn-register {
+        padding: 0 13px; /* Diminui o espaçamento lateral dos botões */
+        font-size: 13px; /* Diminui o tamanho da letra */
+    }
+
+    .page-title {
+        padding: 40px 18px 25px; /* Ajusta o espaçamento do título */
+    }
+
+    .page-title h1 {
+        font-size: 25px; /* Diminui o tamanho do título */
+    }
+
+    .page-title p {
+        font-size: 15px; /* Diminui o tamanho do parágrafo */
+    }
+
+    .service-container {
+        grid-template-columns: 1fr; /* Organiza os serviços em uma única coluna */
+        padding: 15px 20px 40px; /* Ajusta os espaçamentos */
+        gap: 18px; /* Define o espaço entre os cartões */
+    }
+
+    .service-card {
+        min-height: 260px; /* Diminui a altura mínima dos cartões */
+        padding: 25px 20px; /* Ajusta o espaçamento interno */
+    }
+
+    .service-banner {
+        margin: 0 15px 40px; /* Ajusta as margens do banner */
+        padding: 25px 18px; /* Diminui o espaçamento interno */
+    }
+
+    .service-banner h2 {
+        font-size: 21px; /* Diminui o tamanho do título do banner */
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr; /* Organiza os projetos em uma única coluna */
+        padding: 15px 20px 40px; /* Ajusta os espaçamentos */
+    }
+
+    .project-image {
+        height: 170px; /* Diminui a altura da área da imagem */
+    }
+
+    .about-container {
+        margin: 0 15px 35px; /* Ajusta as margens da seção */
+        padding: 22px; /* Diminui o espaçamento interno */
+    }
+
+    .about-text h2 {
+        font-size: 24px; /* Diminui o tamanho do título */
+    }
+
+    .about-text p {
+        font-size: 15px; /* Diminui o tamanho dos parágrafos */
+    }
+
+    .mission-container {
+        grid-template-columns: 1fr; /* Organiza os cartões em uma única coluna */
+        padding: 10px 20px; /* Ajusta o espaçamento interno */
+        gap: 18px; /* Define o espaço entre os cartões */
+    }
+
+    .mission-card {
+        padding: 30px 20px; /* Ajusta o espaçamento interno dos cartões */
+    }
+}

@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<!-- Informa ao navegador que estamos utilizando HTML5 -->
+
+<html lang="pt-BR">
+<!-- Define o idioma da página como português do Brasil -->
+
+<head>
+    <!-- Início das configurações da página -->
+
+    <meta charset="UTF-8">
+    <!-- Permite utilizar acentos e caracteres especiais -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Faz a página se adaptar a diferentes tamanhos de tela -->
+
+    <title>Entrar - MMA</title>
+    <!-- Define o título que aparece na aba do navegador -->
+
+    <link rel="stylesheet" href="css/login.css">
+    <!-- Conecta o arquivo CSS responsável pela aparência da página de login -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Importa a biblioteca Font Awesome para utilizar ícones -->
+
+</head>
+<!-- Fim das configurações da página -->
+
+<body>
+<!-- Início do conteúdo que aparece na página -->
+
+    <div class="login-page">
+        <!-- Div que organiza toda a área da página de login -->
+
+
+        <!-- LOGO -->
+
+        <div class="login-logo">
+            <!-- Área onde fica a logo do projeto -->
+
+            <div class="logo-icon">
+                <!-- Área do ícone da logo -->
+
+                <i class="fa-solid fa-house"></i>
+                <!-- Mostra o ícone de uma casa -->
+
+            </div>
+
+            <div class="logo-text">
+                <!-- Área dos textos da logo -->
+
+                <strong>MMA</strong>
+                <!-- Mostra o nome MMA em destaque -->
+
+                <span>MEU SERVIÇO MINHA ARTE</span>
+                <!-- Mostra o nome completo do projeto -->
+
+            </div>
+
+        </div>
+
+
+        <!-- CAIXA DE LOGIN -->
+
+        <div class="login-box">
+            <!-- Caixa principal que contém as informações de login -->
+
+            <div class="login-header">
+                <!-- Cabeçalho da caixa de login -->
+
+                <div class="user-icon">
+                    <!-- Área do ícone de usuário -->
+
+                    <i class="fa-regular fa-user"></i>
+                    <!-- Mostra o ícone de usuário -->
+
+                </div>
+
+                <h1>Bem-vindo de volta!</h1>
+                <!-- Título de boas-vindas -->
+
+                <p>
+                    <!-- Texto de apresentação -->
+
+                    Entre na sua conta para continuar.
+
+                </p>
+
+            </div>
+
+
+            <main>
+                <!-- Área principal do conteúdo da página -->
+
+                <div class="login-page">
+                    <!-- Div que organiza a área do formulário -->
+
+                    <div class="form-cadastro">
+                        <!-- Div que contém o formulário de login -->
+
+                        <form action="/login" method="post" class="login-form">
+                            <!-- Formulário que envia os dados para a rota /login usando o método POST -->
+
+                            <h2>Login</h2>
+                            <!-- Título do formulário -->
+
+                            <input type="text" name="nome" id="nome" placeholder="Nome de usuáio ou e-mail">
+                            <!-- Campo para digitar o nome de usuário ou e-mail -->
+
+                            <br>
+                            <!-- Pula para a linha seguinte -->
+
+                            <input type="password" name="senha" id="senha" placeholder="Senha de usuário">
+                            <!-- Campo para digitar a senha; password esconde os caracteres digitados -->
+
+                            <button type="submit">Entrar</button>
+                            <!-- Botão que envia os dados preenchidos no formulário -->
+
+                            <p class="message">
+                                <!-- Mensagem para quem ainda não possui uma conta -->
+
+                                Não é cadastrado?
+
+                                <a href="/cadastro">Crie uma conta</a>
+                                <!-- Link que leva para a página de cadastro -->
+
+                            </p>
+
+                        </form>
+                        <!-- Fim do formulário -->
+
+                    </div>
+
+                </div>
+
+            </main>
+            <!-- Fim da área principal -->
+
+
+            <!-- CADASTRO -->
+
+            <div class="register-link">
+                <!-- Área que apresenta outra opção para criar uma conta -->
+
+                <p>
+                    Ainda não possui uma conta?
+                </p>
+                <!-- Texto perguntando se o usuário já possui cadastro -->
+
+                <a href="/cadastro" class="btn-regiter">
+                    Cadastre-se
+                </a>
+                <!-- Link que leva para a página de cadastro -->
+
+            </div>
+
+
+            <!-- VOLTAR -->
+
+            <a href="/" class="back-home">
+                <!-- Link que permite voltar para a página inicial -->
+
+                <i class="fa-solid fa-arrow-left"></i>
+                <!-- Ícone de seta apontando para a esquerda -->
+
+                Voltar para o início
+                <!-- Texto do link -->
+
+            </a>
+
+        </div>
+        <!-- Fim da caixa de login -->
+
+    </div>
+    <!-- Fim da página de login -->
+
+
+    <script>
+        // Início do código JavaScript
+
+        function mostrarSenha() {
+            // Cria uma função chamada mostrarSenha para alterar a visualização da senha
+
+            const senha = document.getElementById("senha");
+            // Procura o campo de senha pelo seu ID e guarda o elemento na variável senha
+
+            const icone = document.querySelector(".show-password i");
+            // Procura o ícone que fica dentro de um elemento com a classe show-password
+
+            if (senha.type === "password") {
+                // Verifica se o campo está escondendo os caracteres da senha
+
+                senha.type = "text";
+                // Altera o campo para texto, deixando a senha visível
+
+                icone.classList.remove("fa-eye");
+                // Remove a classe do ícone de olho aberto
+
+                icone.classList.add("fa-eye-slash");
+                // Adiciona a classe do ícone de olho fechado
+
+            } else {
+                // Executa este trecho se a senha já estiver visível
+
+                senha.type = "password";
+                // Volta a esconder os caracteres da senha
+
+                icone.classList.remove("fa-eye-slash");
+                // Remove a classe do ícone de olho fechado
+
+                icone.classList.add("fa-eye");
+                // Adiciona novamente a classe do ícone de olho aberto
+
+            }
+
+        }
+        // Fim da função mostrarSenha
+
+    </script>
+    <!-- Fim do código JavaScript -->
+
+</body>
+<!-- Fim do conteúdo da página -->
+
+</html>
+<!-- Fim do documento HTML -->

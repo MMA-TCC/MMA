@@ -1,0 +1,294 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+/* Remove as margens e os espaçamentos padrões de todos os elementos */
+* {
+    margin: 0; /* Remove a margem externa */
+    padding: 0; /* Remove o espaçamento interno */
+    box-sizing: border-box; /* Inclui o padding e a borda no tamanho do elemento */
+}
+
+/* Configurações gerais do corpo da página */
+body {
+    font-family: Arial, sans-serif; /* Define a fonte dos textos */
+    background-color: #f4f4f4; /* Define a cor de fundo cinza claro */
+    color: #222; /* Define a cor padrão dos textos */
+}
+
+
+/* CABEÇALHO */
+
+/* Configura a área superior do site */
+.header {
+    width: 100%; /* Faz o cabeçalho ocupar toda a largura */
+    min-height: 90px; /* Define a altura mínima do cabeçalho */
+    background-color: #061a2d; /* Define o fundo azul escuro */
+
+    display: flex; /* Ativa o Flexbox para organizar os elementos */
+    align-items: center; /* Centraliza os elementos verticalmente */
+    justify-content: space-between; /* Distribui os elementos pelo espaço disponível */
+
+    padding: 15px 5%; /* Adiciona espaçamento interno */
+    gap: 25px; /* Define o espaço entre os elementos */
+}
+
+/* Organiza os elementos da logo */
+.logo {
+    display: flex; /* Coloca os elementos lado a lado */
+    align-items: center; /* Alinha os elementos verticalmente */
+    gap: 10px; /* Define o espaço entre o ícone e o texto */
+}
+
+/* Configura o quadrado que contém o ícone da logo */
+.logo-icon {
+    width: 45px; /* Define a largura do quadrado */
+    height: 45px; /* Define a altura do quadrado */
+    background-color: #ffc400; /* Define o fundo amarelo */
+    border-radius: 8px; /* Arredonda os cantos */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o ícone verticalmente */
+    justify-content: center; /* Centraliza o ícone horizontalmente */
+
+    color: #061a2d; /* Define a cor do ícone */
+    font-size: 23px; /* Define o tamanho do ícone */
+}
+
+/* Configura o nome principal da logo */
+.logo-text h2 {
+    color: white; /* Define a cor branca */
+    font-size: 25px; /* Define o tamanho do texto */
+}
+
+/* Configura o texto menor que acompanha a logo */
+.logo-text span {
+    color: #ffc400; /* Define a cor amarela */
+    font-size: 9px; /* Define o tamanho da letra */
+    letter-spacing: 1px; /* Aumenta o espaço entre as letras */
+}
+
+
+/* MENU */
+
+/* Organiza os links de navegação */
+.menu {
+    display: flex; /* Coloca os links lado a lado */
+    align-items: center; /* Alinha os links verticalmente */
+    gap: 20px; /* Define o espaço entre os links */
+}
+
+/* Configura os links do menu */
+.menu a {
+    color: white; /* Define a cor branca */
+    text-decoration: none; /* Remove o sublinhado */
+    font-size: 14px; /* Define o tamanho da letra */
+    transition: 0.3s; /* Suaviza as mudanças de aparência */
+}
+
+/* Altera a cor quando o mouse passa por cima ou quando o link está ativo */
+.menu a:hover,
+.menu a.active {
+    color: #ffc400; /* Muda a cor do link para amarelo */
+}
+
+
+/* BOTÕES DO CABEÇALHO */
+
+/* Organiza os botões de login e cadastro */
+.header-buttons {
+    display: flex; /* Coloca os botões lado a lado */
+    align-items: center; /* Centraliza os botões verticalmente */
+    gap: 10px; /* Define o espaço entre os botões */
+}
+
+/* Configurações compartilhadas pelos botões */
+.btn-login,
+.btn-register {
+    text-decoration: none; /* Remove o sublinhado dos links */
+    padding: 10px 16px; /* Adiciona espaçamento interno */
+    border-radius: 5px; /* Arredonda os cantos */
+    font-size: 13px; /* Define o tamanho da letra */
+}
+
+/* Configura o botão de login */
+.btn-login {
+    color: white; /* Define o texto branco */
+    border: 1px solid white; /* Adiciona uma borda branca */
+}
+
+/* Configura o botão de cadastro */
+.btn-register {
+    background-color: #ffc400; /* Define o fundo amarelo */
+    color: #061a2d; /* Define o texto azul escuro */
+    font-weight: bold; /* Deixa o texto em negrito */
+}
+
+
+/* TÍTULO DA PÁGINA */
+
+/* Organiza a área do título principal */
+.page-title {
+    text-align: center; /* Centraliza o texto */
+    padding: 55px 20px 35px; /* Define os espaçamentos internos */
+}
+
+/* Configura o título principal da página */
+.page-title h1 {
+    color: #061a2d; /* Define a cor azul escuro */
+    font-size: 32px; /* Define o tamanho do título */
+    margin-bottom: 12px; /* Adiciona espaço abaixo do título */
+}
+
+/* Configura o parágrafo abaixo do título */
+.page-title p {
+    color: #666; /* Define a cor cinza */
+    font-size: 16px; /* Define o tamanho da letra */
+}
+
+
+/* ÁREA DOS PROJETOS */
+
+/* Organiza todos os cartões de projetos */
+.projects-container {
+    max-width: 1150px; /* Define a largura máxima da área */
+    margin: 20px auto 70px; /* Centraliza e define as margens */
+    padding: 0 25px; /* Adiciona espaçamento nas laterais */
+
+    display: grid; /* Ativa o sistema de grade */
+    grid-template-columns: repeat(3, 1fr); /* Cria três colunas de mesmo tamanho */
+    gap: 25px; /* Define o espaço entre os cartões */
+}
+
+
+/* CARDS */
+
+/* Configura cada cartão de projeto */
+.project-card {
+    background-color: white; /* Define o fundo branco */
+    border-radius: 8px; /* Arredonda os cantos */
+    overflow: hidden; /* Esconde o conteúdo que ultrapassar os limites */
+
+    border: 1px solid #ddd; /* Adiciona uma borda cinza clara */
+    transition: 0.3s; /* Suaviza as animações */
+}
+
+/* Efeito aplicado ao cartão quando o mouse passa por cima */
+.project-card:hover {
+    transform: translateY(-5px); /* Move o cartão 5 pixels para cima */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12); /* Adiciona uma sombra */
+}
+
+
+/* IMAGEM E ÍCONE */
+
+/* Configura a área onde aparece o ícone do projeto */
+.project-image {
+    height: 190px; /* Define a altura da área */
+    background-color: #102c45; /* Define o fundo azul */
+
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+}
+
+/* Configura o ícone dentro da área da imagem */
+.project-image i {
+    color: #ffc400; /* Define a cor amarela */
+    font-size: 65px; /* Define o tamanho do ícone */
+}
+
+
+/* CONTEÚDO DOS CARDS */
+
+/* Define o espaçamento interno dos cartões */
+.project-content {
+    padding: 22px; /* Adiciona espaço ao redor do conteúdo */
+}
+
+/* Configura os títulos dos projetos */
+.project-content h2 {
+    color: #061a2d; /* Define a cor azul escuro */
+    font-size: 20px; /* Define o tamanho do título */
+    margin-bottom: 15px; /* Adiciona espaço abaixo do título */
+}
+
+/* Configura os parágrafos dos projetos */
+.project-content p {
+    color: #666; /* Define a cor cinza */
+    font-size: 14px; /* Define o tamanho da letra */
+    line-height: 1.6; /* Define o espaço entre as linhas */
+    min-height: 90px; /* Define a altura mínima do parágrafo */
+}
+
+
+/* LINK */
+
+/* Configura o link de cada projeto */
+.project-link {
+    display: inline-block; /* Permite aplicar dimensões e espaçamentos */
+    margin-top: 15px; /* Adiciona espaço acima do link */
+
+    color: #061a2d; /* Define a cor azul escuro */
+    font-weight: bold; /* Deixa o texto em negrito */
+    text-decoration: none; /* Remove o sublinhado */
+
+    border-bottom: 2px solid #ffc400; /* Adiciona uma linha amarela abaixo do link */
+    padding-bottom: 4px; /* Adiciona espaço entre o texto e a linha */
+}
+
+/* Altera a cor do link quando o mouse passa por cima */
+.project-link:hover {
+    color: #b58b00; /* Muda a cor para um tom mais escuro de amarelo */
+}
+
+
+/* RODAPÉ */
+
+/* Configura a parte inferior da página */
+.footer {
+    background-color: #061a2d; /* Define o fundo azul escuro */
+    color: white; /* Define a cor branca dos textos */
+    text-align: center; /* Centraliza o texto */
+    padding: 22px; /* Adiciona espaçamento interno */
+    font-size: 13px; /* Define o tamanho da letra */
+}
+
+
+/* RESPONSIVIDADE */
+
+/* Aplica alterações quando a tela possui até 1000 pixels de largura */
+@media (max-width: 1000px) {
+
+    .header {
+        flex-wrap: wrap; /* Permite que os elementos ocupem mais de uma linha */
+        justify-content: center; /* Centraliza os elementos do cabeçalho */
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr); /* Organiza os projetos em duas colunas */
+    }
+
+}
+
+/* Aplica alterações quando a tela possui até 650 pixels de largura */
+@media (max-width: 650px) {
+
+    .menu {
+        flex-wrap: wrap; /* Permite que os links ocupem mais de uma linha */
+        justify-content: center; /* Centraliza os links do menu */
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr; /* Organiza os projetos em uma única coluna */
+        max-width: 450px; /* Limita a largura da área dos projetos */
+    }
+
+    .page-title h1 {
+        font-size: 26px; /* Diminui o tamanho do título */
+    }
+
+    .header-buttons {
+        justify-content: center; /* Centraliza os botões do cabeçalho */
+    }
+
+}
